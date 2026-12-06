@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dağıtım doğrulayıcı · Deal verifier · Hasbelkader</title>
+    <meta
+      name="description"
+      content="Hasbelkader'in Pişti, Batak, King ve 51 dağıtımlarını uygulamadan bağımsız denetleyen açık kaynak (MIT) Python doğrulayıcı."
+    />
+    <style>
+      :root {
+        --bg: #f5f3ee;
+        --surface: #ffffff;
+        --border: #e2ddd2;
+        --text: #1c1f2a;
+        --text-secondary: #5d6170;
+        --accent: #2f4f9a;
+        --code: #ece8de;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1424;
+          --surface: #182036;
+          --border: #2a3450;
+          --text: #eef0f6;
+          --text-secondary: #a9b1c5;
+          --accent: #e0a64a;
+          --code: #232c46;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1.25rem 5rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-text-size-adjust: 100%;
+      }
+      main { max-width: 44rem; margin: 0 auto; }
+      header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+      .wordmark { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 0.5rem; }
+      h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 0.4rem; }
+      h2 { font-size: 1.2rem; margin: 2.2rem 0 0.6rem; }
+      .lede { color: var(--text-secondary); margin: 0; }
+      a { color: var(--accent); }
+      code, pre { font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; font-size: 0.92em; }
+      code { background: var(--code); padding: 0.1em 0.35em; border-radius: 4px; }
+      pre { background: var(--code); padding: 0.8rem 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+      pre code { background: none; padding: 0; }
+      .files { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.4rem 1.1rem; margin: 1.2rem 0; }
+      .files li { margin: 0.35rem 0; }
+      .lang-switch { font-size: 0.9rem; margin-top: 0.8rem; }
+      hr { border: 0; border-top: 1px solid var(--border); margin: 3.5rem 0 2.5rem; }
+      .note { color: var(--text-secondary); font-size: 0.95rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="wordmark">Hasbelkader</p>
+        <h1>Dağıtım doğrulayıcı</h1>
+        <p class="lede">Deal verifier</p>
+        <p class="lang-switch"><a href="#en">English below</a></p>
+      </header>
+
+      <section lang="tr">
+        <p>
+          Hasbelkader her maçın destelerini sen oynamadan önce mühürler. El bitince o elin anahtarı
+          açılır. Uygulamadaki <strong>Dağıtımı denetle</strong> ekranı bu hesabı uygulamanın içinde
+          yapar. Bu sayfadaki <code>verify.py</code> aynı hesabı uygulamadan ayrı, açık kaynaklı bir
+          programla yapar. Yalnızca Python'un standart kitaplığını kullanır ve internete bağlanmaz.
+        </p>
+
+        <ul class="files">
+          <li><a href="verify.py" download>verify.py</a>: doğrulayıcı (Python 3.7 veya üstü)</li>
+          <li><a href="SPEC.md">SPEC.md</a>: yöntem, kart numaraları, kayıt biçimi (İngilizce)</li>
+          <li><a href="ornek_kayit.txt" download>ornek_kayit.txt</a>: denemek için 3 ellik bir Batak maçı</li>
+          <li><a href="LICENSE">LICENSE</a>: MIT lisansı</li>
+          <li>Kaynak: <a href="https://github.com/unit399/unit399.github.io/tree/main/hasbelkader/dogrula">GitHub</a></li>
+        </ul>
+
+        <h2>Neyi denetler?</h2>
+        <ol>
+          <li>Açılan her anahtarın SHA-256 özeti bir önceki anahtara eşit mi? İlk elin anahtarı için bu,
+            maç başında gösterilen mühürdür. Eşitse anahtarlar senin tohumundan önce sabitlenmiştir.</li>
+          <li>Her elin destesi, o elin anahtarından ve senin tohumundan yeniden karılır. Her oyuncunun
+            aldığı kartlar yazdırılır.</li>
+          <li>Pişti, Batak ve King'de her oyuncunun oynadığı her kart, ona gerçekten dağıtılmış mı?
+            51'de anahtarlar ve desteler denetlenir. Hamleleri uygulamanın kendi denetimi yeniden oynar.</li>
+        </ol>
+
+        <h2>Nasıl kullanılır?</h2>
+        <ol>
+          <li>Uygulamada masanın <strong>⋮</strong> menüsünden <strong>Kaydı kopyala</strong>'ya dokun.
+            Aynı düğme <strong>Dağıtım denetimi</strong> ekranının sağ üstünde de var. Kayıt
+            <code>HASBELKADER 1</code> satırıyla başlar.</li>
+          <li>Kaydı bir metin dosyasına yapıştır, örneğin <code>kayit.txt</code>.</li>
+          <li><code>verify.py</code> dosyasını indir ve aynı klasörde çalıştır:
+            <pre><code>python verify.py kayit.txt</code></pre>
+          </li>
+          <li>Kayıt tutarlıysa son satır <code>ALL CHECKS PASSED</code> olur. Tutmazsa
+            <code>SOME CHECKS FAILED</code> yazar ve sorunun hangi elde olduğunu gösterir.</li>
+        </ol>
+        <p>Tek bir desteyi görmek için anahtarı, tohumu ve kart sayısını ver (51 için 106):</p>
+        <pre><code>python verify.py --deck ANAHTAR "TOHUM" 52</code></pre>
+
+        <h2>Sınır</h2>
+        <p class="note">
+          Mühür de anahtarların açılması da aynı cihazda, internetsiz yapılır. Geçen bir denetim,
+          destelerin senin tohumundan önce sabitlenmiş anahtarlardan geldiğini ve sonradan
+          değişmediğini gösterir. Cihazın rastgele sayı üretecinin anahtar zincirini çekerken öngörülemez
+          olduğunu kanıtlayamaz.
+        </p>
+      </section>
+
+      <hr />
+
+      <section lang="en" id="en">
+        <h1>Deal verifier</h1>
+        <p>
+          Hasbelkader seals every match's decks before you play. When a hand ends, its key is
+          revealed. The app's <strong>Check the deals</strong> screen does the maths inside the app.
+          <code>verify.py</code> does the same maths in a separate, open-source program. It uses only
+          Python's standard library and never goes online.
+        </p>
+
+        <ul class="files">
+          <li><a href="verify.py" download>verify.py</a>: the verifier (Python 3.7 or later)</li>
+          <li><a href="SPEC.md">SPEC.md</a>: the scheme, card ids and record format</li>
+          <li><a href="ornek_kayit.txt" download>ornek_kayit.txt</a>: a 3-hand Batak match to try</li>
+          <li><a href="LICENSE">LICENSE</a>: MIT licence</li>
+          <li>Source: <a href="https://github.com/unit399/unit399.github.io/tree/main/hasbelkader/dogrula">GitHub</a></li>
+        </ul>
+
+        <h2>What it checks</h2>
+        <ol>
+          <li>Each revealed key hashes (SHA-256) to the previous one. For the first hand, the previous
+            one is the seal shown when the match started. So the keys were fixed before your seed.</li>
+          <li>Each hand's deck is shuffled again from its key and your seed, and the cards each seat
+            received are printed.</li>
+          <li>In Pişti, Batak and King, every card a seat played was dealt to that seat. For 51 it checks
+            the keys and decks; the app's own check replays the moves.</li>
+        </ol>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li>In the app, open the table's <strong>⋮</strong> menu and tap <strong>Copy the record</strong>.
+            The same button is at the top right of the <strong>Deal check</strong> screen. The record
+            starts with the line <code>HASBELKADER 1</code>.</li>
+          <li>Paste it into a text file, for example <code>record.txt</code>.</li>
+          <li>Download <code>verify.py</code> and run it in the same folder:
+            <pre><code>python verify.py record.txt</code></pre>
+          </li>
+          <li>If the record holds together, the last line is <code>ALL CHECKS PASSED</code>. If not, it
+            prints <code>SOME CHECKS FAILED</code> and shows which hand failed.</li>
+        </ol>
+        <p>To print one deck, give the key, the seed and the number of cards (106 for 51):</p>
+        <pre><code>python verify.py --deck KEY "SEED" 52</code></pre>
+
+        <h2>Limit</h2>
+        <p class="note">
+          The seal and the reveal happen on one device, offline. A passing check shows the decks came
+          from keys fixed before your seed and were not changed afterwards. It cannot prove that the
+          device's random generator was unpredictable when it drew the key chain.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

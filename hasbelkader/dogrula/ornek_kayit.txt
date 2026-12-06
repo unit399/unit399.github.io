@@ -1,0 +1,17 @@
+HASBELKADER 1
+game batak
+rules t h3
+level 1
+seats h:Sen b:Ayşe b:Cem b:Nur
+seal e80e8c78388e157ef96da2cd05b87ae81d130e30cb996c4a56552eaae2c95cf5
+seed ebru tezgahi
+hand 1 key 3ebbbd8d7f44671351bbe4ef087cd10edba4b3435f1ec057796e085fa8909d0b dealer 3
+log 0:b5 1:b0 2:b0 3:b0 0:t1 0:p39 1:p40 2:p44 3:p41 0:p51 1:p42 2:p49 3:p43 0:p50 1:p47 2:p14 3:p45 2:p0 3:p1 0:p2 1:p3 2:p26 3:p30 0:p28 1:p27 2:p38 3:p15 0:p29 1:p32 3:p48 0:p13 1:p17 2:p23 0:p12 1:p6 2:p4 3:p10 0:p8 1:p20 2:p5 3:p11 1:p37 2:p31 3:p25 0:p34 3:p46 0:p19 1:p24 2:p7 1:p36 2:p35 3:p16 0:p21 0:p22 1:p33 2:p9 3:p18
+score 6 2 3 2
+hand 2 key 67f61c1efd10c5f263bd917007c295e43ab1a4d5692db169b8705699ea964e36 dealer 0
+log 1:b5 2:b6 3:b0 0:b0 1:b0 2:t0 2:p39 3:p42 0:p41 1:p40 2:p26 3:p27 0:p0 1:p30 0:p13 1:p15 2:p17 3:p14 0:p51 1:p43 2:p12 3:p45 2:p29 3:p35 0:p6 1:p31 0:p21 1:p3 2:p19 3:p16 1:p38 2:p34 3:p28 0:p9 0:p46 1:p50 2:p1 3:p49 2:p20 3:p25 0:p22 1:p4 1:p37 2:p5 3:p36 0:p47 2:p7 3:p11 0:p48 1:p44 3:p18 0:p23 1:p32 2:p8 2:p10 3:p2 0:p24 1:p33
+score 4 2 6 1
+hand 3 key bbe38214449f5d9b16f89dba9f11f36f0e3a235fa980f097eb13d12a26b08bf9 dealer 1
+log 2:b0 3:b0 0:b0 1:b0 2:t3 2:p0 3:p4 0:p5 1:p1 2:p29 3:p26 0:p28 1:p30 3:p14 0:p15 1:p13 2:p21 1:p38 2:p31 3:p27 0:p34 1:p37 2:p32 3:p33 0:p35 1:p16 2:p24 3:p25 0:p17 3:p19 0:p42 1:p18 2:p44 2:p36 3:p40 0:p48 1:p39 1:p23 2:p47 3:p20 0:p51 0:p12 1:p7 2:p2 3:p6 0:p11 1:p9 2:p3 3:p45 3:p22 0:p8 1:p41 2:p49 2:p50 3:p46 0:p10 1:p43
+score 2 4 4 3
+totals 12 8 13 6
