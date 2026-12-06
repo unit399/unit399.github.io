@@ -288,7 +288,7 @@ h1 {
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
   gap: clamp(7px, 1.2vw, 11px);
   padding: clamp(14px, 2.4vw, 22px);
   border: 3px solid var(--cobalt);

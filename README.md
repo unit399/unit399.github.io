@@ -14,7 +14,8 @@ The home page that lists every unit399 app with its store links, plus a few priv
 2. Add an entry to the right section of `tools/apps.json`: `slug`, `name`, `kind`, `blurb` (each in
    `tr` and `en`), `play` (the package name), `appstore` (the numeric App Store id, if any) and
    `privacy` (a path on unit399.github.io). `page` is optional.
-3. Add the slug to `panel_order` (15 cells; `*` is the unit399 tile).
+3. Add the slug to `panel_order` (`*` is the unit399 tile). The panel uses 5, 4 or 6 columns,
+   whichever fills the last row; add or move slugs so neighbouring icons differ in colour.
 4. Run `python tools/build_home.py` and commit.
 
 ## Other paths in this repository

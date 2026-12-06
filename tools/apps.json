@@ -7,19 +7,20 @@
   },
   "panel_order": [
     "lumiquilt",
+    "yumak",
     "bedesten",
     "kocun-cebi",
-    "halvet",
-    "yumak",
-    "agilemate",
-    "lantern-courtyard",
-    "*",
-    "ginkgo",
-    "tovanta",
     "plate-street",
+    "*",
+    "lantern-courtyard",
+    "halvet",
+    "hasbelkader",
+    "ginkgo",
+    "agilemate",
+    "tovanta",
+    "mamafih",
     "derken",
     "fasilitapp",
-    "mamafih",
     "manta"
   ],
   "sections": [
@@ -33,8 +34,8 @@
         "en": "Games"
       },
       "intro": {
-        "tr": "Bulmacalar, pasyans, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
-        "en": "Puzzles, solitaire, mahjong, a bazaar idle game and interactive stories."
+        "tr": "Bulmacalar, pasyans ve Türk kart oyunları, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
+        "en": "Puzzles, solitaire and Turkish card games, mahjong, a bazaar idle game and interactive stories."
       },
       "apps": [
         {
@@ -155,6 +156,26 @@
           "privacy": {
             "tr": "/halvet-legal/",
             "en": "/halvet-legal/"
+          }
+        },
+        {
+          "slug": "hasbelkader",
+          "name": {
+            "tr": "Hasbelkader",
+            "en": "Hasbelkader"
+          },
+          "kind": {
+            "tr": "Kart oyunları",
+            "en": "Card games"
+          },
+          "blurb": {
+            "tr": "Pişti, Batak, King ve 51 internetsiz. Her dağıtım mühürlü; el bitince denetle.",
+            "en": "Pişti, Batak, King and 51, offline. Every deal is sealed; check it after the hand."
+          },
+          "play": "com.hasbelkader",
+          "privacy": {
+            "tr": "/hasbelkader/",
+            "en": "/hasbelkader/"
           }
         },
         {

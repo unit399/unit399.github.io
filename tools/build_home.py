@@ -175,6 +175,9 @@ def page(lang):
     missing = set(by_slug) - set(DATA["panel_order"])
     if missing:
         raise SystemExit(f"panel_order is missing: {', '.join(sorted(missing))}")
+    # Pick a column count that fills the panel's last row; fall back to five.
+    cells = len(DATA["panel_order"])
+    cols = next((c for c in (5, 4, 6) if cells % c == 0), 5)
 
     jump = "".join(
         f'<li><a href="#{e(sec["id"][lang])}">{e(sec["title"][lang])} '
@@ -239,7 +242,7 @@ def page(lang):
         </nav>
       </div>
       <figure class="panel" aria-label="{e(t["panel"])}">
-        <div class="tiles">
+        <div class="tiles" style="--cols:{cols}">
           {chr(10).join("          " + x for x in tiles).strip()}
         </div>
         <figcaption class="panel-caption"><span>{e(t["caption"].format(n=n))}</span></figcaption>
