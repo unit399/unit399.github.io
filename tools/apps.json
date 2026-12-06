@@ -1,0 +1,369 @@
+{
+  "site": "https://unit399.github.io",
+  "developer": {
+    "play": "https://play.google.com/store/apps/developer?id=Ruhi+Okan+Cilingiroglu",
+    "appstore": "https://apps.apple.com/developer/id6792158094",
+    "email": "okan.cilingiroglu@gmail.com"
+  },
+  "panel_order": [
+    "lumiquilt",
+    "bedesten",
+    "kocun-cebi",
+    "halvet",
+    "yumak",
+    "agilemate",
+    "lantern-courtyard",
+    "*",
+    "ginkgo",
+    "tovanta",
+    "plate-street",
+    "derken",
+    "fasilitapp",
+    "mamafih",
+    "manta"
+  ],
+  "sections": [
+    {
+      "id": {
+        "tr": "oyunlar",
+        "en": "games"
+      },
+      "title": {
+        "tr": "Oyunlar",
+        "en": "Games"
+      },
+      "intro": {
+        "tr": "Bulmacalar, pasyans, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
+        "en": "Puzzles, solitaire, mahjong, a bazaar idle game and interactive stories."
+      },
+      "apps": [
+        {
+          "slug": "lumiquilt",
+          "name": {
+            "tr": "Lumiquilt",
+            "en": "Lumiquilt"
+          },
+          "kind": {
+            "tr": "Mantık bulmacası",
+            "en": "Logic puzzle"
+          },
+          "blurb": {
+            "tr": "Star Battle mantık bulmacası: her satıra, sütuna ve bölgeye tek yıldız koy.",
+            "en": "Star Battle logic puzzles: one star per row, column and region. Plays offline."
+          },
+          "play": "com.lumiquilt",
+          "privacy": {
+            "tr": "/lumiquilt/privacy/",
+            "en": "/lumiquilt/privacy/"
+          }
+        },
+        {
+          "slug": "lantern-courtyard",
+          "name": {
+            "tr": "Lantern Courtyard",
+            "en": "Lantern Courtyard"
+          },
+          "kind": {
+            "tr": "Mantık bulmacası",
+            "en": "Logic puzzle"
+          },
+          "blurb": {
+            "tr": "Fenerleri yerleştir, ışığı yönlendir: internetsiz, sakin bir mantık bulmacası.",
+            "en": "A calm Light Up logic puzzle: place lanterns, bend light, play offline."
+          },
+          "play": "com.lanterncourtyard",
+          "privacy": {
+            "tr": "/lantern-courtyard/",
+            "en": "/lantern-courtyard/"
+          }
+        },
+        {
+          "slug": "yumak",
+          "name": {
+            "tr": "Yumak",
+            "en": "Yumak"
+          },
+          "kind": {
+            "tr": "Ok bulmacası",
+            "en": "Arrow puzzle"
+          },
+          "blurb": {
+            "tr": "İpleri iğnelerinin yönünde çek, yumağı çöz: sakin bir ok bulmacası.",
+            "en": "A yarn arrow escape puzzle: tap each strand out and untangle the board. Offline."
+          },
+          "play": "com.yumak",
+          "privacy": {
+            "tr": "/yumak/privacy/",
+            "en": "/yumak/privacy/"
+          }
+        },
+        {
+          "slug": "plate-street",
+          "name": {
+            "tr": "Plate Street",
+            "en": "Plate Street"
+          },
+          "kind": {
+            "tr": "Sıralama bulmacası",
+            "en": "Sort puzzle"
+          },
+          "blurb": {
+            "tr": "Tabakları sırala, birleştir, yeni yemek yap: internetsiz bir sıralama oyunu.",
+            "en": "A cozy food sort and merge puzzle: stack plates, cook new dishes, play offline."
+          },
+          "play": "com.platestreet",
+          "privacy": {
+            "tr": "/plate-street/",
+            "en": "/plate-street/"
+          }
+        },
+        {
+          "slug": "ginkgo",
+          "name": {
+            "tr": "Ginkgo",
+            "en": "Ginkgo"
+          },
+          "kind": {
+            "tr": "Mahjong",
+            "en": "Mahjong"
+          },
+          "blurb": {
+            "tr": "Sakin mahjong: bitki taşlarını eşleştir. İnternetsiz bulmaca; can ve süre yok.",
+            "en": "Relaxing mahjong solitaire with pressed-plant tiles. Plays offline; no timers."
+          },
+          "play": "com.ginkgo",
+          "privacy": {
+            "tr": "/ginkgo/privacy/",
+            "en": "/ginkgo/privacy/"
+          }
+        },
+        {
+          "slug": "halvet",
+          "name": {
+            "tr": "Halvet",
+            "en": "Halvet"
+          },
+          "kind": {
+            "tr": "Pasyans",
+            "en": "Solitaire"
+          },
+          "blurb": {
+            "tr": "Gece treninde pasyans. Her sefer çözücüyle kazanıldı; yolun açık mı, görürsün.",
+            "en": "Solitaire on a night train. Every deal is solver-won; see if your way is open."
+          },
+          "play": "com.halvet",
+          "privacy": {
+            "tr": "/halvet-legal/",
+            "en": "/halvet-legal/"
+          }
+        },
+        {
+          "slug": "bedesten",
+          "name": {
+            "tr": "Bedesten",
+            "en": "Bedesten"
+          },
+          "kind": {
+            "tr": "Idle işletme oyunu",
+            "en": "Idle tycoon"
+          },
+          "blurb": {
+            "tr": "Dükkân aç, kalfa tut, çarşıyı büyüt: internetsiz bir Osmanlı çarşısı işletme oyunu.",
+            "en": "Idle tycoon in an Ottoman bazaar: open shops, hire kalfas, earn while offline."
+          },
+          "play": "com.bedesten",
+          "privacy": {
+            "tr": "/bedesten/privacy/",
+            "en": "/bedesten/privacy/"
+          }
+        },
+        {
+          "slug": "mamafih",
+          "name": {
+            "tr": "Mamafih",
+            "en": "Mamafih"
+          },
+          "kind": {
+            "tr": "Kelime oyunu",
+            "en": "Word game, in Turkish"
+          },
+          "blurb": {
+            "tr": "Her gün iki bulmaca: 5 harfli kelime tahmini ve kelime türetme.",
+            "en": "Two puzzles every day: guess a five-letter word and build words from seven letters."
+          },
+          "play": "com.mamafih",
+          "privacy": {
+            "tr": "/mamafih/gizlilik.html",
+            "en": "/mamafih/gizlilik.html"
+          },
+          "page": {
+            "tr": "/mamafih/",
+            "en": "/mamafih/"
+          }
+        },
+        {
+          "slug": "derken",
+          "name": {
+            "tr": "Derken",
+            "en": "Derken"
+          },
+          "kind": {
+            "tr": "Etkileşimli hikayeler",
+            "en": "Interactive stories"
+          },
+          "blurb": {
+            "tr": "Seçimlerinle ilerleyen hikayeler: her sayfada bir karar, birden çok son.",
+            "en": "Stories that move with your choices: a decision on every page, many endings."
+          },
+          "play": "derken.app",
+          "appstore": "6825496650",
+          "privacy": {
+            "tr": "/derken-legal/gizlilik/",
+            "en": "/derken-legal/en/privacy/"
+          },
+          "page": {
+            "tr": "/derken-legal/",
+            "en": "/derken-legal/en/"
+          }
+        }
+      ]
+    },
+    {
+      "id": {
+        "tr": "kocluk",
+        "en": "coaching"
+      },
+      "title": {
+        "tr": "Koçluk ve kolaylaştırma",
+        "en": "Coaching and facilitation"
+      },
+      "intro": {
+        "tr": "Koçlar, kolaylaştırıcılar ve agile ekipler için cep araçları.",
+        "en": "Pocket tools for coaches, facilitators and agile teams."
+      },
+      "apps": [
+        {
+          "slug": "kocun-cebi",
+          "name": {
+            "tr": "Koçun Cebi",
+            "en": "The Coach's Pocket"
+          },
+          "kind": {
+            "tr": "Koçluk",
+            "en": "Coaching"
+          },
+          "blurb": {
+            "tr": "Koçlar için seans hazırlığı, yansıtma ve CPD günlüğü. Çevrimdışı ve gizli.",
+            "en": "Session prep, reflection and a CPD log for professional coaches. Offline and private."
+          },
+          "play": "com.kocuncebi.app",
+          "appstore": "6792281635",
+          "privacy": {
+            "tr": "/kocun-cebi-legal/",
+            "en": "/kocun-cebi-legal/"
+          }
+        },
+        {
+          "slug": "tovanta",
+          "name": {
+            "tr": "Tovanta",
+            "en": "Tovanta"
+          },
+          "kind": {
+            "tr": "ICF sınav hazırlığı",
+            "en": "ICF exam prep"
+          },
+          "blurb": {
+            "tr": "ICF'in ACC, PCC/MCC ve takım koçluğu (ACTC) sınavlarına oyunlaştırılmış hazırlık.",
+            "en": "Gamified practice for the ICF ACC, PCC/MCC and team coaching (ACTC) credential exams."
+          },
+          "play": "com.coachready.app",
+          "appstore": "6792158092",
+          "privacy": {
+            "tr": "/icf-exam-prep-legal/",
+            "en": "/icf-exam-prep-legal/"
+          }
+        },
+        {
+          "slug": "fasilitapp",
+          "name": {
+            "tr": "FasilitApp",
+            "en": "FasilitApp"
+          },
+          "kind": {
+            "tr": "Atölye kolaylaştırma",
+            "en": "Workshop facilitation"
+          },
+          "blurb": {
+            "tr": "Kolaylaştırıcılar için aktivite kütüphanesi, planlayıcı ve çalıştırma modu.",
+            "en": "Activity library, planner and run mode for workshop facilitators."
+          },
+          "play": "com.fasilitapp.app",
+          "appstore": "6792289392",
+          "privacy": {
+            "tr": "/fasilitapp-legal/",
+            "en": "/fasilitapp-legal/"
+          }
+        },
+        {
+          "slug": "agilemate",
+          "name": {
+            "tr": "AgileMate",
+            "en": "AgileMate"
+          },
+          "kind": {
+            "tr": "Ekip seremonileri",
+            "en": "Agile teams"
+          },
+          "blurb": {
+            "tr": "Retro, seremoni ve takım sağlığı; tamamen çevrimdışı, hesap gerekmez.",
+            "en": "Retros, ceremonies and team checks, fully offline. No account needed."
+          },
+          "play": "com.agilemate.app",
+          "appstore": "6795832878",
+          "privacy": {
+            "tr": "/agilemate-legal/privacy/",
+            "en": "/agilemate-legal/privacy/"
+          },
+          "page": {
+            "tr": "/agilemate-legal/",
+            "en": "/agilemate-legal/"
+          }
+        }
+      ]
+    },
+    {
+      "id": {
+        "tr": "hobi",
+        "en": "hobby"
+      },
+      "title": {
+        "tr": "Hobi",
+        "en": "Hobby"
+      },
+      "intro": null,
+      "apps": [
+        {
+          "slug": "manta",
+          "name": {
+            "tr": "Manta",
+            "en": "Manta"
+          },
+          "kind": {
+            "tr": "Dalış günlüğü",
+            "en": "Dive log"
+          },
+          "blurb": {
+            "tr": "Dalgıçlar için çevrimdışı dalış günlüğü. Kaydet, incele, ilerlemeni gör.",
+            "en": "Offline dive logbook for divers. Log, revisit and track your progress."
+          },
+          "play": "com.manta.app",
+          "privacy": {
+            "tr": "/manta-legal/",
+            "en": "/manta-legal/"
+          }
+        }
+      ]
+    }
+  ]
+}

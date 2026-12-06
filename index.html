@@ -1,105 +1,287 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AgileMate</title>
-    <meta
-      name="description"
-      content="AgileMate is an offline-first pocket companion for Scrum Masters, Product Owners and agile coaches."
-    />
-    <style>
-      :root {
-        --bg: #f6f7f8;
-        --surface: #ffffff;
-        --border: #e2e5e9;
-        --text: #1b1f24;
-        --text-secondary: #5c6570;
-        --accent: #b93d0b;
-      }
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>unit399 · Oyunlar ve koçluk uygulamaları</title>
+  <meta name="description" content="unit399&#x27;un Google Play ve App Store&#x27;daki uygulamaları: bulmacalar, pasyans, mahjong, etkileşimli hikayeler, koçluk ve kolaylaştırma araçları ve bir dalış günlüğü.">
+  <link rel="canonical" href="https://unit399.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://unit399.github.io/">
+  <link rel="alternate" hreflang="en" href="https://unit399.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://unit399.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="unit399">
+  <meta property="og:title" content="unit399 · Oyunlar ve koçluk uygulamaları">
+  <meta property="og:description" content="unit399&#x27;un Google Play ve App Store&#x27;daki uygulamaları: bulmacalar, pasyans, mahjong, etkileşimli hikayeler, koçluk ve kolaylaştırma araçları ve bir dalış günlüğü.">
+  <meta property="og:url" content="https://unit399.github.io/">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1430" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/young-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+  <p class="lang-note" lang="en" hidden>This page is also in English. <a href="en/" data-lang="en">Read it in English →</a></p>
+  <header class="top wrap">
+    <a class="mark" href="./">unit<span>399</span></a>
+    <nav class="langs" aria-label="Dil">
+      <a href="./" lang="tr" hreflang="tr" data-lang="tr" aria-current="page">TR</a>
+      <a href="en/" lang="en" hreflang="en" data-lang="en">EN</a>
+    </nav>
+  </header>
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #14181d;
-          --surface: #1d2229;
-          --border: #2e353e;
-          --text: #edeff2;
-          --text-secondary: #a6aeb8;
-          --accent: #ff6b2c;
-        }
-      }
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>Oyunlar, koçluk araçları ve bir dalış günlüğü.</h1>
+        <p class="lede">unit399&#x27;un Google Play ve App Store&#x27;daki 14 uygulaması. Her kartta mağaza bağlantıları ve gizlilik politikası var.</p>
+        <nav aria-label="Bölümler">
+          <ul class="jump" role="list"><li><a href="#oyunlar">Oyunlar <span class="jump-count">9</span></a></li><li><a href="#kocluk">Koçluk ve kolaylaştırma <span class="jump-count">4</span></a></li><li><a href="#hobi">Hobi <span class="jump-count">1</span></a></li></ul>
+        </nav>
+      </div>
+      <figure class="panel" aria-label="Tüm uygulamalar">
+        <div class="tiles">
+          <a class="tile" href="#lumiquilt" style="--i:0" data-name="Lumiquilt" data-kind="Mantık bulmacası"><img src="assets/icons/lumiquilt.webp" alt="Lumiquilt" width="256" height="256"></a>
+          <a class="tile" href="#bedesten" style="--i:1" data-name="Bedesten" data-kind="Idle işletme oyunu"><img src="assets/icons/bedesten.webp" alt="Bedesten" width="256" height="256"></a>
+          <a class="tile" href="#kocun-cebi" style="--i:2" data-name="Koçun Cebi" data-kind="Koçluk"><img src="assets/icons/kocun-cebi.webp" alt="Koçun Cebi" width="256" height="256"></a>
+          <a class="tile" href="#halvet" style="--i:3" data-name="Halvet" data-kind="Pasyans"><img src="assets/icons/halvet.webp" alt="Halvet" width="256" height="256"></a>
+          <a class="tile" href="#yumak" style="--i:4" data-name="Yumak" data-kind="Ok bulmacası"><img src="assets/icons/yumak.webp" alt="Yumak" width="256" height="256"></a>
+          <a class="tile" href="#agilemate" style="--i:5" data-name="AgileMate" data-kind="Ekip seremonileri"><img src="assets/icons/agilemate.webp" alt="AgileMate" width="256" height="256"></a>
+          <a class="tile" href="#lantern-courtyard" style="--i:6" data-name="Lantern Courtyard" data-kind="Mantık bulmacası"><img src="assets/icons/lantern-courtyard.webp" alt="Lantern Courtyard" width="256" height="256"></a>
+          <span class="tile tile-mark" style="--i:7" aria-hidden="true"><span>unit</span><span>399</span></span>
+          <a class="tile" href="#ginkgo" style="--i:8" data-name="Ginkgo" data-kind="Mahjong"><img src="assets/icons/ginkgo.webp" alt="Ginkgo" width="256" height="256"></a>
+          <a class="tile" href="#tovanta" style="--i:9" data-name="Tovanta" data-kind="ICF sınav hazırlığı"><img src="assets/icons/tovanta.webp" alt="Tovanta" width="256" height="256"></a>
+          <a class="tile" href="#plate-street" style="--i:10" data-name="Plate Street" data-kind="Sıralama bulmacası"><img src="assets/icons/plate-street.webp" alt="Plate Street" width="256" height="256"></a>
+          <a class="tile" href="#derken" style="--i:11" data-name="Derken" data-kind="Etkileşimli hikayeler"><img src="assets/icons/derken.webp" alt="Derken" width="256" height="256"></a>
+          <a class="tile" href="#fasilitapp" style="--i:12" data-name="FasilitApp" data-kind="Atölye kolaylaştırma"><img src="assets/icons/fasilitapp.webp" alt="FasilitApp" width="256" height="256"></a>
+          <a class="tile" href="#mamafih" style="--i:13" data-name="Mamafih" data-kind="Kelime oyunu"><img src="assets/icons/mamafih.webp" alt="Mamafih" width="256" height="256"></a>
+          <a class="tile" href="#manta" style="--i:14" data-name="Manta" data-kind="Dalış günlüğü"><img src="assets/icons/manta.webp" alt="Manta" width="256" height="256"></a>
+        </div>
+        <figcaption class="panel-caption"><span>14 uygulama · simgeye dokun, kartına git</span></figcaption>
+      </figure>
+    </section>
 
-      * {
-        box-sizing: border-box;
-      }
+    <section class="shelf" id="oyunlar" aria-labelledby="h-oyunlar">
+      <div class="wrap shelf-grid">
+        <div class="shelf-head">
+          <h2 id="h-oyunlar">Oyunlar <span class="count">9<span class="vh"> uygulama</span></span></h2>
+          <p>Bulmacalar, pasyans, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.</p>
+        </div>
+        <ul class="apps" role="list">
+        <li class="app" id="lumiquilt">
+          <img class="app-icon" src="assets/icons/lumiquilt.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Mantık bulmacası</p>
+            <h3 class="app-name">Lumiquilt</h3>
+            <p class="app-blurb">Star Battle mantık bulmacası: her satıra, sütuna ve bölgeye tek yıldız koy.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.lumiquilt" aria-label="Lumiquilt, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/lumiquilt/privacy/" aria-label="Lumiquilt: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="lantern-courtyard">
+          <img class="app-icon" src="assets/icons/lantern-courtyard.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Mantık bulmacası</p>
+            <h3 class="app-name">Lantern Courtyard</h3>
+            <p class="app-blurb">Fenerleri yerleştir, ışığı yönlendir: internetsiz, sakin bir mantık bulmacası.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.lanterncourtyard" aria-label="Lantern Courtyard, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/lantern-courtyard/" aria-label="Lantern Courtyard: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="yumak">
+          <img class="app-icon" src="assets/icons/yumak.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Ok bulmacası</p>
+            <h3 class="app-name">Yumak</h3>
+            <p class="app-blurb">İpleri iğnelerinin yönünde çek, yumağı çöz: sakin bir ok bulmacası.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.yumak" aria-label="Yumak, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/yumak/privacy/" aria-label="Yumak: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="plate-street">
+          <img class="app-icon" src="assets/icons/plate-street.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Sıralama bulmacası</p>
+            <h3 class="app-name">Plate Street</h3>
+            <p class="app-blurb">Tabakları sırala, birleştir, yeni yemek yap: internetsiz bir sıralama oyunu.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.platestreet" aria-label="Plate Street, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/plate-street/" aria-label="Plate Street: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="ginkgo">
+          <img class="app-icon" src="assets/icons/ginkgo.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Mahjong</p>
+            <h3 class="app-name">Ginkgo</h3>
+            <p class="app-blurb">Sakin mahjong: bitki taşlarını eşleştir. İnternetsiz bulmaca; can ve süre yok.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.ginkgo" aria-label="Ginkgo, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/ginkgo/privacy/" aria-label="Ginkgo: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="halvet">
+          <img class="app-icon" src="assets/icons/halvet.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Pasyans</p>
+            <h3 class="app-name">Halvet</h3>
+            <p class="app-blurb">Gece treninde pasyans. Her sefer çözücüyle kazanıldı; yolun açık mı, görürsün.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.halvet" aria-label="Halvet, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/halvet-legal/" aria-label="Halvet: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="bedesten">
+          <img class="app-icon" src="assets/icons/bedesten.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Idle işletme oyunu</p>
+            <h3 class="app-name">Bedesten</h3>
+            <p class="app-blurb">Dükkân aç, kalfa tut, çarşıyı büyüt: internetsiz bir Osmanlı çarşısı işletme oyunu.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.bedesten" aria-label="Bedesten, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/bedesten/privacy/" aria-label="Bedesten: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="mamafih">
+          <img class="app-icon" src="assets/icons/mamafih.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Kelime oyunu</p>
+            <h3 class="app-name">Mamafih</h3>
+            <p class="app-blurb">Her gün iki bulmaca: 5 harfli kelime tahmini ve kelime türetme.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.mamafih" aria-label="Mamafih, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/mamafih/" aria-label="Mamafih: Uygulama sayfası">Uygulama sayfası</a> <a class="minor" href="https://unit399.github.io/mamafih/gizlilik.html" aria-label="Mamafih: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="derken">
+          <img class="app-icon" src="assets/icons/derken.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Etkileşimli hikayeler</p>
+            <h3 class="app-name">Derken</h3>
+            <p class="app-blurb">Seçimlerinle ilerleyen hikayeler: her sayfada bir karar, birden çok son.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=derken.app" aria-label="Derken, Google Play">Google Play</a> <a class="store" href="https://apps.apple.com/app/id6825496650" aria-label="Derken, App Store">App Store</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/derken-legal/" aria-label="Derken: Uygulama sayfası">Uygulama sayfası</a> <a class="minor" href="https://unit399.github.io/derken-legal/gizlilik/" aria-label="Derken: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+    <section class="shelf" id="kocluk" aria-labelledby="h-kocluk">
+      <div class="wrap shelf-grid">
+        <div class="shelf-head">
+          <h2 id="h-kocluk">Koçluk ve kolaylaştırma <span class="count">4<span class="vh"> uygulama</span></span></h2>
+          <p>Koçlar, kolaylaştırıcılar ve agile ekipler için cep araçları.</p>
+        </div>
+        <ul class="apps" role="list">
+        <li class="app" id="kocun-cebi">
+          <img class="app-icon" src="assets/icons/kocun-cebi.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Koçluk</p>
+            <h3 class="app-name">Koçun Cebi</h3>
+            <p class="app-blurb">Koçlar için seans hazırlığı, yansıtma ve CPD günlüğü. Çevrimdışı ve gizli.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.kocuncebi.app" aria-label="Koçun Cebi, Google Play">Google Play</a> <a class="store" href="https://apps.apple.com/app/id6792281635" aria-label="Koçun Cebi, App Store">App Store</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/kocun-cebi-legal/" aria-label="Koçun Cebi: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="tovanta">
+          <img class="app-icon" src="assets/icons/tovanta.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">ICF sınav hazırlığı</p>
+            <h3 class="app-name">Tovanta</h3>
+            <p class="app-blurb">ICF&#x27;in ACC, PCC/MCC ve takım koçluğu (ACTC) sınavlarına oyunlaştırılmış hazırlık.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.coachready.app" aria-label="Tovanta, Google Play">Google Play</a> <a class="store" href="https://apps.apple.com/app/id6792158092" aria-label="Tovanta, App Store">App Store</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/icf-exam-prep-legal/" aria-label="Tovanta: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="fasilitapp">
+          <img class="app-icon" src="assets/icons/fasilitapp.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Atölye kolaylaştırma</p>
+            <h3 class="app-name">FasilitApp</h3>
+            <p class="app-blurb">Kolaylaştırıcılar için aktivite kütüphanesi, planlayıcı ve çalıştırma modu.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.fasilitapp.app" aria-label="FasilitApp, Google Play">Google Play</a> <a class="store" href="https://apps.apple.com/app/id6792289392" aria-label="FasilitApp, App Store">App Store</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/fasilitapp-legal/" aria-label="FasilitApp: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        <li class="app" id="agilemate">
+          <img class="app-icon" src="assets/icons/agilemate.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Ekip seremonileri</p>
+            <h3 class="app-name">AgileMate</h3>
+            <p class="app-blurb">Retro, seremoni ve takım sağlığı; tamamen çevrimdışı, hesap gerekmez.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.agilemate.app" aria-label="AgileMate, Google Play">Google Play</a> <a class="store" href="https://apps.apple.com/app/id6795832878" aria-label="AgileMate, App Store">App Store</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/agilemate-legal/" aria-label="AgileMate: Uygulama sayfası">Uygulama sayfası</a> <a class="minor" href="https://unit399.github.io/agilemate-legal/privacy/" aria-label="AgileMate: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+    <section class="shelf" id="hobi" aria-labelledby="h-hobi">
+      <div class="wrap shelf-grid">
+        <div class="shelf-head">
+          <h2 id="h-hobi">Hobi <span class="count">1<span class="vh"> uygulama</span></span></h2>
+        </div>
+        <ul class="apps" role="list">
+        <li class="app" id="manta">
+          <img class="app-icon" src="assets/icons/manta.webp" alt="" width="64" height="64" loading="lazy">
+          <div class="app-body">
+            <p class="app-kind">Dalış günlüğü</p>
+            <h3 class="app-name">Manta</h3>
+            <p class="app-blurb">Dalgıçlar için çevrimdışı dalış günlüğü. Kaydet, incele, ilerlemeni gör.</p>
+            <div class="app-links">
+              <a class="store" href="https://play.google.com/store/apps/details?id=com.manta.app" aria-label="Manta, Google Play">Google Play</a>
+              <span class="minors"><a class="minor" href="https://unit399.github.io/manta-legal/" aria-label="Manta: Gizlilik">Gizlilik</a></span>
+            </div>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 2rem 1.25rem;
-        background: var(--bg);
-        color: var(--text);
-        font-family:
-          -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.6;
-        -webkit-text-size-adjust: 100%;
-      }
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <p class="mark mark-small">unit<span>399</span></p>
+      <div>
+        <h2 class="foot-title">Mağazalardaki geliştirici sayfaları</h2>
+        <ul role="list">
+          <li><a href="https://play.google.com/store/apps/developer?id=Ruhi+Okan+Cilingiroglu">Google Play&#x27;de tüm uygulamalar</a></li>
+          <li><a href="https://apps.apple.com/developer/id6792158094">App Store&#x27;da tüm uygulamalar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-title">İletişim</h2>
+        <ul role="list">
+          <li><a href="mailto:okan.cilingiroglu@gmail.com">okan.cilingiroglu@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 
-      main {
-        max-width: 34rem;
-        width: 100%;
-      }
-
-      .wordmark {
-        font-size: 0.8rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--accent);
-        font-weight: 600;
-        margin: 0 0 0.5rem;
-      }
-
-      h1 {
-        font-size: clamp(2rem, 7vw, 3rem);
-        line-height: 1.15;
-        margin: 0 0 1rem;
-      }
-
-      p {
-        color: var(--text-secondary);
-        font-size: 1.05rem;
-        margin: 0 0 2rem;
-      }
-
-      nav a {
-        display: inline-block;
-        padding: 0.7rem 1.4rem;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        background: var(--surface);
-        color: var(--accent);
-        text-decoration: none;
-        font-weight: 500;
-      }
-
-      nav a:hover,
-      nav a:focus-visible {
-        border-color: var(--accent);
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <p class="wordmark">AgileMate</p>
-      <h1>The facilitator in your pocket.</h1>
-      <p>
-        An offline-first companion for the people who run agile ceremonies — Scrum Masters, Product
-        Owners, agile leaders and coaches. No accounts, no servers, no tracking.
-      </p>
-      <nav><a href="/privacy/">Privacy Policy</a></nav>
-    </main>
-  </body>
+  <script src="assets/site.js" defer></script>
+</body>
 </html>
