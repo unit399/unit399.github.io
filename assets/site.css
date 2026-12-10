@@ -346,6 +346,14 @@ a.tile:focus-visible {
   font-size: clamp(0.95rem, 2.6vw, 1.45rem);
 }
 
+/* Two cells wide when the icons alone would leave the last row short. */
+.tile-wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+  /* The same corner as a square tile: 23% of one tile's width and height. */
+  border-radius: 11% / 23%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tile {
     animation: set-tile 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;

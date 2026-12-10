@@ -7,21 +7,22 @@
   },
   "panel_order": [
     "lumiquilt",
+    "fasilitapp",
+    "halvet",
     "yumak",
-    "bedesten",
     "kocun-cebi",
     "plate-street",
+    "manta",
+    "zinhar",
     "*",
-    "lantern-courtyard",
-    "halvet",
-    "hasbelkader",
-    "ginkgo",
-    "agilemate",
-    "tovanta",
     "mamafih",
+    "agilemate",
+    "hasbelkader",
+    "lantern-courtyard",
+    "bedesten",
+    "ginkgo",
     "derken",
-    "fasilitapp",
-    "manta"
+    "tovanta"
   ],
   "sections": [
     {
@@ -34,8 +35,8 @@
         "en": "Games"
       },
       "intro": {
-        "tr": "Bulmacalar, pasyans ve Türk kart oyunları, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
-        "en": "Puzzles, solitaire and Turkish card games, mahjong, a bazaar idle game and interactive stories."
+        "tr": "Bulmacalar, pasyans, tavla ve Türk kart oyunları, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
+        "en": "Puzzles, solitaire, backgammon and Turkish card games, mahjong, a bazaar idle game and interactive stories."
       },
       "apps": [
         {
@@ -176,6 +177,26 @@
           "privacy": {
             "tr": "/hasbelkader/",
             "en": "/hasbelkader/"
+          }
+        },
+        {
+          "slug": "zinhar",
+          "name": {
+            "tr": "Zinhar",
+            "en": "Zinhar"
+          },
+          "kind": {
+            "tr": "Tavla",
+            "en": "Backgammon"
+          },
+          "blurb": {
+            "tr": "Türk kurallarıyla internetsiz tavla. Zarlar maçtan önce mühürlenir; el bitince denetle.",
+            "en": "Turkish-rules backgammon, offline. The dice are sealed before you play; check every roll."
+          },
+          "play": "com.zinhar",
+          "privacy": {
+            "tr": "/zinhar-legal/",
+            "en": "/zinhar-legal/#en"
           }
         },
         {

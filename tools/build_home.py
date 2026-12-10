@@ -163,21 +163,35 @@ def page(lang):
     by_slug = {app["slug"]: app for app in apps}
     n = len(apps)
 
+    order = DATA["panel_order"]
+    missing = set(by_slug) - set(order)
+    if missing:
+        raise SystemExit(f"panel_order is missing: {', '.join(sorted(missing))}")
+    # Pick a column count that fills the panel's last row. If none does, the
+    # unit399 tile takes two cells and we try again; failing that, five columns.
+    def fill(cells):
+        return next((c for c in (5, 4, 6) if cells % c == 0), None)
+
+    cols, wide = fill(len(order)), False
+    if cols is None and "*" in order and fill(len(order) + 1):
+        cols, wide = fill(len(order) + 1), True
+        if order.index("*") % cols == cols - 1:
+            raise SystemExit(
+                "panel_order: the unit399 tile is two cells wide here and must not "
+                f"start in the last of the {cols} columns; move '*'"
+            )
+    cols = cols or 5
+
     tiles = []
-    for index, slug in enumerate(DATA["panel_order"]):
+    for index, slug in enumerate(order):
         if slug == "*":
             tiles.append(
-                f'<span class="tile tile-mark" style="--i:{index}" aria-hidden="true">'
+                f'<span class="tile tile-mark{" tile-wide" if wide else ""}" '
+                f'style="--i:{index}" aria-hidden="true">'
                 f"<span>unit</span><span>399</span></span>"
             )
         else:
             tiles.append(tile(by_slug[slug], lang, index, prefix))
-    missing = set(by_slug) - set(DATA["panel_order"])
-    if missing:
-        raise SystemExit(f"panel_order is missing: {', '.join(sorted(missing))}")
-    # Pick a column count that fills the panel's last row; fall back to five.
-    cells = len(DATA["panel_order"])
-    cols = next((c for c in (5, 4, 6) if cells % c == 0), 5)
 
     jump = "".join(
         f'<li><a href="#{e(sec["id"][lang])}">{e(sec["title"][lang])} '
