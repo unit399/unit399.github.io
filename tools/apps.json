@@ -54,6 +54,7 @@
             "en": "Star Battle logic puzzles: one star per row, column and region. Plays offline."
           },
           "play": "com.lumiquilt",
+          "appstore": "6846351284",
           "privacy": {
             "tr": "/lumiquilt/privacy/",
             "en": "/lumiquilt/privacy/"
