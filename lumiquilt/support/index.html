@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support · Destek · Lumiquilt</title>
+  <meta name="description" content="Help and contact for Lumiquilt, a night-sky logic puzzle.">
+  <style>
+    /* The Lumiquilt night quilt: indigo ground, cream thread, gold stars,
+       running-stitch edges. Fonts are served from this site (SIL OFL), so a
+       visit sends nothing to a font service. */
+    @font-face {
+      font-family: "Alegreya";
+      src: url("../fonts/Alegreya-Variable.ttf") format("truetype");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Alegreya Sans";
+      src: url("../fonts/AlegreyaSans-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    :root {
+      --sky: #131a3b;
+      --card: #1d2551;
+      --ink: #0c1130;
+      --text: #f3ead7;
+      --dim: #a9a6c4;
+      --thread: rgba(239, 227, 200, 0.28);
+      --gold-light: #f6dc93;
+    }
+    * { box-sizing: border-box; }
+    html {
+      background: radial-gradient(ellipse at 50% 0%, #1b2349 0%, var(--sky) 55%, var(--ink) 100%) fixed;
+      background-color: var(--sky);
+      color: var(--text);
+      font: 18px/1.6 "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+      font-variant-numeric: lining-nums;
+      -webkit-text-size-adjust: 100%;
+    }
+    body { margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem; }
+    h1, h2, h3 { font-family: "Alegreya", Georgia, serif; font-weight: 600; line-height: 1.2; }
+    h1 { font-size: 2.3rem; margin: 0; }
+    h2 { font-size: 1.45rem; margin: 2.2rem 0 0.6rem; }
+    h3 { font-size: 1.15rem; margin: 1.4rem 0 0.4rem; }
+    a { color: var(--gold-light); }
+    a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .brand svg { width: 2.6rem; height: 2.6rem; flex: none; }
+    /* a fabric patch with a running stitch just inside its edge */
+    .patch {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.3rem 1.5rem;
+      margin: 1.2rem 0;
+      outline: 1.5px dashed var(--thread);
+      outline-offset: -7px;
+    }
+    .lang { color: var(--dim); font-size: 0.95rem; }
+    .lang a { margin-right: 0.8rem; }
+    ul { padding-left: 1.3rem; }
+    li { margin: 0.25rem 0; }
+    .muted { color: var(--dim); }
+    hr { border: 0; border-top: 1.5px dashed var(--thread); margin: 3rem 0; }
+    footer { margin-top: 3rem; color: var(--dim); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <polygon points="50.0,4.0 59.9,26.2 82.5,17.5 73.8,40.1 96.0,50.0 73.8,59.9 82.5,82.5 59.9,73.8 50.0,96.0 40.1,73.8 17.5,82.5 26.2,59.9 4.0,50.0 26.2,40.1 17.5,17.5 40.1,26.2" fill="#e3b04b" stroke="#6e4610" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="50" cy="50" r="6" fill="#f6dc93" stroke="#6e4610" stroke-width="2"/>
+    </svg>
+    <h1>Lumiquilt</h1>
+  </header>
+  <p class="lang"><a href="#en">English</a><a href="#tr">Türkçe</a></p>
+
+  <!-- ===================================================== English -->
+  <section id="en" lang="en">
+    <h2>Support</h2>
+
+    <div class="patch">
+      <p>Questions, problems or ideas? Write to <a href="mailto:okan.cilingiroglu@gmail.com?subject=Lumiquilt">okan.cilingiroglu@gmail.com</a>. Please mention your phone model and the app version (at the bottom of Settings). We usually reply within a few days.</p>
+    </div>
+
+    <h3>How do I play?</h3>
+    <p>Put one star in every row, every column and every patch of the quilt. Stars never touch, not even at a corner. Every board has exactly one solution, reachable by reasoning alone. The four-step tutorial can be replayed from Settings, and the hint button teaches the next step: first where to look, then the technique, then the cells.</p>
+
+    <h3>Where is my progress saved?</h3>
+    <p>On your phone only: Lumiquilt has no accounts and no server. Deleting the app deletes your progress, and it does not move to a new phone.</p>
+
+    <h3>I bought Ad-free or the Observatory. How do I get it back on a new phone?</h3>
+    <p>Install Lumiquilt with the same Apple or Google account, open Settings › Support Lumiquilt and tap <em>Restore purchases</em>. Purchases are one-time and stay yours; there is no subscription. Refunds are handled by the store you bought from (Apple: reportaproblem.apple.com; Google Play: your order history).</p>
+
+    <h3>Will I see ads?</h3>
+    <p>Never in the middle of a puzzle, never when you open the app and never after a mistake. Short ads may appear between puzzles, and rewarded ads (an extra hint, an old daily puzzle, a streak save, a theme trial) are always your choice. Ad-free removes the ads between puzzles; the Observatory removes every ad.</p>
+
+    <h3>Which languages?</h3>
+    <p>English and Turkish. The app follows your phone's language; you can change it in Settings › Language.</p>
+
+    <h3>Privacy</h3>
+    <p>Read the <a href="../privacy/">privacy policy</a>.</p>
+  </section>
+
+  <hr>
+
+  <!-- ===================================================== Türkçe -->
+  <section id="tr" lang="tr">
+    <h2>Destek</h2>
+
+    <div class="patch">
+      <p>Soru, sorun ya da önerin mi var? <a href="mailto:okan.cilingiroglu@gmail.com?subject=Lumiquilt">okan.cilingiroglu@gmail.com</a> adresine yaz. Telefon modelini ve uygulama sürümünü (Ayarlar'ın en altında yazar) belirtirsen sevinirim. Genellikle birkaç gün içinde cevap veririm.</p>
+    </div>
+
+    <h3>Nasıl oynanır?</h3>
+    <p>Yorganın her satırına, her sütununa ve her yamasına bir yıldız koy. Yıldızlar birbirine değmez, köşeden bile. Her tahtanın tek çözümü vardır ve yalnızca akıl yürüterek bulunur. Dört adımlı öğreticiyi Ayarlar'dan yeniden oynayabilirsin; ipucu düğmesi bir sonraki adımı öğretir: önce nereye bakacağını, sonra tekniği, sonra hücreleri.</p>
+
+    <h3>İlerlemem nerede saklanıyor?</h3>
+    <p>Yalnızca telefonunda: Lumiquilt'te hesap ve sunucu yok. Uygulamayı silmek ilerlemeni de siler; ilerleme yeni telefona taşınmaz.</p>
+
+    <h3>Reklamsız ya da Gözlemevi aldım. Yeni telefonda nasıl geri alırım?</h3>
+    <p>Lumiquilt'i aynı Apple ya da Google hesabıyla kur, Ayarlar › Lumiquilt'i destekle ekranını aç ve <em>Satın almaları geri yükle</em> düğmesine dokun. Satın almalar tek seferliktir ve senindir; abonelik yok. İadeleri satın aldığın mağaza yapar (Apple: reportaproblem.apple.com; Google Play: sipariş geçmişin).</p>
+
+    <h3>Reklam görecek miyim?</h3>
+    <p>Bir bulmacanın ortasında, uygulamayı açarken ya da bir hatadan sonra asla. Bulmacalar arasında kısa reklamlar çıkabilir; ödüllü reklamlar (fazladan ipucu, eski bir günlük bulmaca, seri kurtarma, tema denemesi) her zaman senin tercihindir. Reklamsız, bulmacalar arasındaki reklamları kaldırır; Gözlemevi bütün reklamları kaldırır.</p>
+
+    <h3>Hangi diller var?</h3>
+    <p>Türkçe ve İngilizce. Uygulama telefonunun dilini izler; Ayarlar › Dil'den değiştirebilirsin.</p>
+
+    <h3>Gizlilik</h3>
+    <p><a href="../privacy/">Gizlilik politikasını</a> oku.</p>
+  </section>
+
+  <footer>Lumiquilt · <a href="mailto:okan.cilingiroglu@gmail.com">okan.cilingiroglu@gmail.com</a></footer>
+</body>
+</html>
