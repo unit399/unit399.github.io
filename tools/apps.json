@@ -94,6 +94,7 @@
             "en": "A yarn arrow escape puzzle: tap each strand out and untangle the board. Offline."
           },
           "play": "com.yumak",
+          "appstore": "6846241205",
           "privacy": {
             "tr": "/yumak/privacy/",
             "en": "/yumak/privacy/"
