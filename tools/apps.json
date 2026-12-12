@@ -155,6 +155,7 @@
             "en": "Solitaire on a night train. Every deal is solver-won; see if your way is open."
           },
           "play": "com.halvet",
+          "appstore": "6846240737",
           "privacy": {
             "tr": "/halvet-legal/",
             "en": "/halvet-legal/"
@@ -175,6 +176,7 @@
             "en": "Pişti, Batak, King and 51, offline. Every deal is sealed; check it after the hand."
           },
           "play": "com.hasbelkader",
+          "appstore": "6846240640",
           "privacy": {
             "tr": "/hasbelkader/",
             "en": "/hasbelkader/"
@@ -195,6 +197,7 @@
             "en": "Turkish-rules backgammon, offline. The dice are sealed before you play; check every roll."
           },
           "play": "com.zinhar",
+          "appstore": "6846215344",
           "privacy": {
             "tr": "/zinhar-legal/",
             "en": "/zinhar-legal/#en"
@@ -215,6 +218,7 @@
             "en": "Idle tycoon in an Ottoman bazaar: open shops, hire kalfas, earn while offline."
           },
           "play": "com.bedesten",
+          "appstore": "6846241687",
           "privacy": {
             "tr": "/bedesten/privacy/",
             "en": "/bedesten/privacy/"
