@@ -134,6 +134,7 @@
             "en": "Relaxing mahjong solitaire with pressed-plant tiles. Plays offline; no timers."
           },
           "play": "com.ginkgo",
+          "appstore": "6846219388",
           "privacy": {
             "tr": "/ginkgo/privacy/",
             "en": "/ginkgo/privacy/"
@@ -234,6 +235,7 @@
             "en": "Two puzzles every day: guess a five-letter word and build words from seven letters."
           },
           "play": "com.mamafih",
+          "appstore": "6846207503",
           "privacy": {
             "tr": "/mamafih/gizlilik.html",
             "en": "/mamafih/gizlilik.html"
