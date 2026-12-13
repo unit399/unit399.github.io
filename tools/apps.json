@@ -15,6 +15,7 @@
     "manta",
     "zinhar",
     "*",
+    "katakulli",
     "mamafih",
     "agilemate",
     "hasbelkader",
@@ -37,8 +38,8 @@
         "en": "Games"
       },
       "intro": {
-        "tr": "Bulmacalar, pasyans, tavla ve Türk kart oyunları, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
-        "en": "Puzzles, solitaire, backgammon and Turkish card games, mahjong, a bazaar idle game and interactive stories."
+        "tr": "Bulmacalar, pasyans, tavla ve Türk kart oyunları, parti oyunları, mahjong, bir çarşı oyunu ve etkileşimli hikayeler.",
+        "en": "Puzzles, solitaire, backgammon and Turkish card games, party games, mahjong, a bazaar idle game and interactive stories."
       },
       "apps": [
         {
@@ -224,6 +225,26 @@
           "privacy": {
             "tr": "/hasbelkader/",
             "en": "/hasbelkader/"
+          }
+        },
+        {
+          "slug": "katakulli",
+          "name": {
+            "tr": "Katakulli",
+            "en": "Katakulli"
+          },
+          "kind": {
+            "tr": "Parti oyunları",
+            "en": "Party games, in Turkish"
+          },
+          "blurb": {
+            "tr": "Tek telefonla on bir parti oyunu: Sahtekâr, Casus, Vampir Köylü, Yasak Kelime ve dahası. İnternetsiz, hesapsız.",
+            "en": "Eleven pass-the-phone party games in Turkish: impostor, spy, charades, forbidden words and more. Offline, no accounts."
+          },
+          "play": "com.katakulli",
+          "privacy": {
+            "tr": "/katakulli/privacy/",
+            "en": "/katakulli/privacy/"
           }
         },
         {
