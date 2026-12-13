@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mühürdar · Zar doğrulayıcı</title>
+<meta name="description" content="Mühürdar kazı fişlerindeki her zarı tarayıcının kendi Web Crypto'suyla yeniden hesaplar. Açık kaynak (MIT).">
+<style>
+:root {
+  --sky: #e9c98f; --soil1: #b98451; --soil2: #9c6a3d; --soil3: #83552f; --soil4: #5f3d22;
+  --paper: #f6ebd3; --paper-edge: #c9a978; --ink: #3a2616; --muted: #74593d;
+  --clay: #b5491f; --ok: #2c7a4b; --tape: #fffaf0; --mark: #f1c26a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sky: #3a2a1d; --soil1: #2f2217; --soil2: #271c13; --soil3: #20170f; --soil4: #18110b;
+    --paper: #2e241a; --paper-edge: #574330; --ink: #f1e2c6; --muted: #bba383;
+    --clay: #e2794d; --ok: #6cc690; --tape: #231b13; --mark: #b98a3a;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--soil4); }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  font: 16px/1.5 "Segoe UI", Roboto, system-ui, sans-serif;
+  background: linear-gradient(var(--sky) 0, var(--sky) 90px, var(--soil1) 90px, var(--soil1) 260px, var(--soil2) 260px, var(--soil2) 520px, var(--soil3) 520px, var(--soil3) 900px, var(--soil4) 900px) fixed;
+}
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.paper {
+  position: relative; background: linear-gradient(135deg, color-mix(in srgb, var(--paper) 85%, white), var(--paper) 55%, color-mix(in srgb, var(--paper) 75%, var(--paper-edge)));
+  border: 1px solid var(--paper-edge); border-radius: 6px; padding: 18px 18px 20px; margin: 28px 0 0;
+  box-shadow: 2px 7px 16px rgba(30,15,5,.4), 0 1px 2px rgba(0,0,0,.2);
+}
+.tab {
+  position: absolute; top: -24px; left: 14px; padding: 3px 12px 2px; font: 700 12px/1.4 "Roboto Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: .12em; color: var(--muted); background: color-mix(in srgb, var(--paper) 75%, var(--paper-edge));
+  border: 1px solid var(--paper-edge); border-bottom: 0; border-radius: 6px 6px 0 0;
+}
+h1 { margin: 0; font: 700 42px/1 Georgia, "Times New Roman", serif; letter-spacing: .04em; text-shadow: 1.5px 2px 1px rgba(0,0,0,.15); }
+.stamp {
+  display: inline-block; transform: rotate(-3deg); border: 3px solid var(--clay); color: var(--clay); border-radius: 50px;
+  padding: 2px 14px; font: 700 15px/1.2 "Roboto Condensed", "Arial Narrow", sans-serif; letter-spacing: .15em; opacity: .92;
+}
+.muted { color: var(--muted); font-size: 14px; }
+textarea, input, select {
+  width: 100%; font: 13px/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--ink); background: var(--tape);
+  border: 1px solid var(--paper-edge); border-radius: 4px; padding: 10px; box-shadow: inset 0 2px 5px rgba(0,0,0,.15);
+}
+textarea { min-height: 160px; resize: vertical; }
+label { display: block; font: 700 12px/1.6 "Roboto Condensed", "Arial Narrow", sans-serif; letter-spacing: .1em; color: var(--muted); margin-top: 10px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0 12px; }
+button {
+  font: 700 16px/1 "Roboto Condensed", "Arial Narrow", sans-serif; letter-spacing: .05em; cursor: pointer;
+  padding: 12px 18px; border-radius: 8px; border: 1px solid rgba(0,0,0,.35); color: var(--ink);
+  background: linear-gradient(#fffaf0, #efe2c8); box-shadow: 0 4px 0 #a68b62, 0 6px 8px rgba(0,0,0,.25);
+  transition: transform .06s, box-shadow .06s;
+}
+button.primary { color: #fff; background: linear-gradient(color-mix(in srgb, var(--clay) 80%, white), var(--clay)); box-shadow: 0 4px 0 #6e2a0f, 0 6px 8px rgba(0,0,0,.25); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #6e2a0f, 0 2px 3px rgba(0,0,0,.25); }
+.hash { font: 13px/1.4 ui-monospace, Consolas, monospace; word-break: break-all; background: var(--tape); border: 1px solid var(--paper-edge); border-radius: 3px; padding: 6px 9px; box-shadow: 1px 2px 3px rgba(0,0,0,.2); }
+.ok { color: var(--ok); font-weight: 700; }
+.bad { color: var(--clay); font-weight: 700; }
+.rolls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.roll { font: 12px/1 ui-monospace, Consolas, monospace; padding: 5px 6px; border-radius: 4px; background: var(--tape); border: 1px solid var(--paper-edge); box-shadow: 0 1.5px 2px rgba(0,0,0,.15); }
+.roll b { font-size: 14px; letter-spacing: .05em; }
+.roll.badroll { border-color: var(--clay); background: color-mix(in srgb, var(--clay) 14%, var(--tape)); }
+.byte { display: inline-block; min-width: 1.9em; text-align: center; font: 12px/1.6 ui-monospace, Consolas, monospace; }
+.byte.use { background: var(--mark); color: #3a2616; border-radius: 3px; }
+.byte.skip { text-decoration: line-through; color: var(--clay); }
+.lang { position: absolute; right: 16px; top: 16px; }
+ol li { margin: 6px 0; }
+code { font: 13px ui-monospace, Consolas, monospace; background: var(--tape); padding: 1px 4px; border-radius: 3px; }
+[data-en] { display: none; }
+html[lang="en"] [data-tr] { display: none; }
+html[lang="en"] [data-en] { display: revert; }
+</style>
+</head>
+<body>
+<main>
+  <div class="paper" style="margin-top: 8px">
+    <button class="lang" id="lang" type="button">EN</button>
+    <h1>Mühürdar</h1>
+    <p style="margin:10px 0 6px"><span class="stamp" data-tr>ZAR DOĞRULAYICI</span><span class="stamp" data-en>DICE VERIFIER</span></p>
+    <p class="muted" data-tr>Bu sayfa uygulamayla hiçbir kod paylaşmaz. Her hesabı tarayıcının kendi Web Crypto'su yapar (SHA-256 ve HMAC-SHA256). Hiçbir şey bir sunucuya gönderilmez. Kaynak kodu açık, MIT lisanslı.</p>
+    <p class="muted" data-en>This page shares no code with the app. Every calculation is done by your browser's own Web Crypto (SHA-256 and HMAC-SHA256). Nothing is sent anywhere. The source is open, MIT licensed.</p>
+  </div>
+
+  <div class="paper">
+    <span class="tab" data-tr>KAZI FİŞİNİ YAPIŞTIR</span><span class="tab" data-en>PASTE THE DIG RECORD</span>
+    <p class="muted" data-tr>Uygulamada oyun bitince “Kazı fişi” → “Fişi kopyala”. Sonra buraya yapıştır.</p>
+    <p class="muted" data-en>In the app, after a game: “Dig record” → “Copy the record”. Then paste it here.</p>
+    <textarea id="file" spellcheck="false" placeholder="muhurdar 1&#10;oyun …&#10;muhur …&#10;tohum …&#10;anahtar …&#10;atis …"></textarea>
+    <div class="row">
+      <button class="primary" id="verify" type="button"><span data-tr>Doğrula</span><span data-en>Verify</span></button>
+      <button id="example" type="button"><span data-tr>Örnek fiş</span><span data-en>Example record</span></button>
+    </div>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="paper">
+    <span class="tab" data-tr>BİR ATIŞI ELLE HESAPLA</span><span class="tab" data-en>WORK OUT ONE THROW BY HAND</span>
+    <label for="mkey" data-tr>ANAHTAR (64 HEX)</label><label for="mkey" data-en>KEY (64 HEX)</label>
+    <input id="mkey" spellcheck="false">
+    <label for="mseed" data-tr>TOHUM</label><label for="mseed" data-en>SEED</label>
+    <input id="mseed" spellcheck="false">
+    <div class="cols">
+      <div><label for="mstream" data-tr>AKIŞ (p0, p1…, a)</label><label for="mstream" data-en>STREAM (p0, p1…, a)</label><input id="mstream" value="p0" spellcheck="false"></div>
+      <div><label for="mindex" data-tr>ATIŞ NO (0'DAN)</label><label for="mindex" data-en>THROW NO (FROM 0)</label><input id="mindex" type="number" min="0" value="0"></div>
+      <div><label for="mwidth" data-tr>GENİŞLİK</label><label for="mwidth" data-en>WIDTH</label><input id="mwidth" type="number" min="1" max="6" value="5"></div>
+    </div>
+    <div class="row"><button id="manual" type="button"><span data-tr>Hesapla</span><span data-en>Compute</span></button></div>
+    <div id="manualOut"></div>
+  </div>
+
+  <div class="paper">
+    <span class="tab" data-tr>NASIL ÇALIŞIR</span><span class="tab" data-en>HOW IT WORKS</span>
+    <ol data-tr>
+      <li>Oyundan önce uygulama gizli bir anahtar <code>k</code> çeker ve sana <b>mührü</b>, yani <code>SHA-256(k)</code> değerini gösterir.</li>
+      <li>Sonra sen mühür taşına dokunarak ya da bir söz yazarak kendi <b>tohumunu</b> verirsin. Mühür önceden gösterildiği için uygulama anahtarı artık senin tohumuna göre seçemez.</li>
+      <li>Bir koltuğun <i>n</i>. atışı: <code>HMAC-SHA256(k, "tohum:akış:n")</code>. Özetin baytları sırayla okunur; 252'den küçük bir bayt <code>bayt % 6 + 1</code> zarını verir, 252–255 atlanır, böylece her yüzün şansı tam olarak eşittir. Bir atış oyunun bütün zar yuvalarını (Kızma Birader 1, Beşli Zar ve Yalancı Zar 5, 10.000 6) üretir; atılan yuva kendi sırasındaki değeri alır, tutulan zar yerinde kalır. Hangi zarı tuttuğun, öbür zarların ne geleceğini değiştirmez.</li>
+      <li>Akış normal düzende her koltuğun kendisininkidir (<code>p0</code>, <code>p1</code>…). <b>Aynı zar</b> düzeninde herkes <code>a</code> akışını kullanır: herkesin <i>n</i>. atışı aynıdır.</li>
+      <li><b>Zar torbası</b> düzeninde her koltuk, her yüzden altı tane olan 36 pullu kendi torbasından çeker. Torba <i>b</i>, <code>"tohum:t&lt;koltuk&gt;:b"</code> mesajının baytlarıyla Fisher–Yates karıştırılır (<code>j</code>, reddetmeli örneklemeyle <code>0..i</code> arasından).</li>
+      <li>Oyun bitince <code>k</code> açıklanır. <code>SHA-256(k)</code> mühre eşitse anahtar oyundan önce bağlanmıştır; her atış yeniden hesaplanabilir.</li>
+      <li>Kazı sezonundaki <b>buluntu</b> teklifleri ve Yalancı Zar'daki botun <b>niyet mühürleri</b> de aynı anahtarla açılır.</li>
+    </ol>
+    <ol data-en>
+      <li>Before the game the app draws a secret key <code>k</code> and shows you the <b>seal</b>, <code>SHA-256(k)</code>.</li>
+      <li>Then you give your own <b>seed</b> by tapping the seal stone or typing a phrase. As the seal was shown first, the app can no longer pick a key to suit your seed.</li>
+      <li>Throw <i>n</i> of a seat is <code>HMAC-SHA256(k, "seed:stream:n")</code>. Its bytes are read in order; a byte below 252 gives the die <code>byte % 6 + 1</code>, bytes 252–255 are skipped, so every face has exactly the same chance. A throw makes a value for every dice slot of the game (Kızma Birader 1, Beşli Zar and Yalancı Zar 5, 10.000 6); a thrown slot takes the value of its own position and a held die stays. Which dice you hold never changes what the others show.</li>
+      <li>With normal dice every seat has its own stream (<code>p0</code>, <code>p1</code>…). With <b>same dice</b> everybody uses stream <code>a</code>: everybody's n-th throw is the same.</li>
+      <li>With the <b>dice bag</b> every seat draws from its own bag of 36 tokens, six of each face. Bag <i>b</i> is shuffled by Fisher–Yates with the bytes of <code>"seed:t&lt;seat&gt;:b"</code> (<code>j</code> drawn from <code>0..i</code> by rejection sampling).</li>
+      <li>After the game <code>k</code> is revealed. If <code>SHA-256(k)</code> equals the seal, the key was fixed before the game and every throw can be recomputed.</li>
+      <li>The <b>find</b> offers of a dig season and the bot's sealed <b>intents</b> in Liar's Dice are opened with the same key.</li>
+    </ol>
+  </div>
+</main>
+<script src="muhurdar-verify.js"></script>
+<script>
+(function () {
+  'use strict';
+  const EXAMPLE = "muhurdar 1\noyun besli\nduzen normal\ngenislik 5\nmuhur 45e77869e8a1a7aeac10c212a5d07c91d00235d1e5aec3a6c65fcee903ecffb7\ntohum b7e2-41c9-0d3a\nkoltuk 0 kisi Sen\nkoltuk 1 bot1 Asistan\ntarih 2026-12-13T10:00:00.000Z\nanahtar 2972bb044d96df2871ba034c95de2770b9024b94dd266fb8014a93dc256eb700\natis 0 01234 14112\natis 0 023 566\natis 0 2 1\natis 1 01234 34241\natis 1 14 24\natis 0 01234 41431\natis 0 01 42\natis 1 01234 63651\natis 1 012 641\natis 1 3 6";
+  const $ = (id) => document.getElementById(id);
+  const tr = () => document.documentElement.lang !== 'en';
+  const t = (a, b) => (tr() ? a : b);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const GAMES = { kizma: ['Kızma Birader', 'Ludo'], besli: ['Beşli Zar', 'Five dice'], onbin: ['10.000', '10,000'], kosu: ['Kazı sezonu', 'Dig season'], yalanci: ['Yalancı Zar', "Liar's Dice"] };
+  const MODES = { normal: ['normal zar', 'normal dice'], ayni: ['aynı zar', 'same dice'], torba: ['zar torbası', 'dice bag'] };
+
+  try {
+    const saved = localStorage.getItem('muhurdar.lang');
+    if (saved === 'en' || saved === 'tr') document.documentElement.lang = saved;
+    else if (!navigator.language.toLowerCase().startsWith('tr')) document.documentElement.lang = 'en';
+  } catch (e) { /* storage may be blocked */ }
+  const syncLang = () => { $('lang').textContent = tr() ? 'EN' : 'TR'; };
+  syncLang();
+  $('lang').addEventListener('click', () => {
+    document.documentElement.lang = tr() ? 'en' : 'tr';
+    try { localStorage.setItem('muhurdar.lang', document.documentElement.lang); } catch (e) { /* ignore */ }
+    syncLang();
+  });
+
+  if (!window.crypto || !window.crypto.subtle) {
+    $('results').innerHTML = '<div class="paper"><p class="bad">' +
+      t('Bu tarayıcı Web Crypto sunmuyor (sayfayı https ya da localhost üzerinden açın).',
+        'This browser offers no Web Crypto (open the page over https or localhost).') + '</p></div>';
+  }
+  // A record handed over in the address (#fis=...), e.g. from the app.
+  try {
+    const m = location.hash.match(/fis=([^&]+)/);
+    if (m) $('file').value = decodeURIComponent(m[1]);
+  } catch (e) { /* ignore */ }
+
+  $('example').addEventListener('click', () => { $('file').value = EXAMPLE; });
+
+  $('verify').addEventListener('click', async () => {
+    const out = $('results');
+    let rec;
+    try {
+      rec = Muhurdar.parse($('file').value);
+    } catch (e) {
+      out.innerHTML = '<div class="paper"><p class="bad">' + esc(t('Fiş okunamadı: ', 'Could not read the record: ') + e.message) + '</p></div>';
+      return;
+    }
+    out.innerHTML = '<div class="paper"><p class="muted">' + t('Hesaplanıyor…', 'Computing…') + '</p></div>';
+    const r = await Muhurdar.verify(rec);
+    const g = GAMES[rec.game] || [rec.game, rec.game];
+    const md = MODES[rec.mode] || [rec.mode, rec.mode];
+    let html = '<div class="paper"><span class="tab">' + t('KAZI FİŞİ', 'DIG RECORD') + '</span>' +
+      '<p><b>' + esc(t(g[0], g[1])) + '</b> · ' + esc(t(md[0], md[1])) + ' · ' + rec.seats.length + t(' koltuk', ' seats') + '</p>' +
+      '<label>' + t('MÜHÜR', 'SEAL') + '</label><div class="hash">' + esc(rec.seal) + '</div>' +
+      '<label>' + t('TOHUM', 'SEED') + '</label><div class="hash">' + esc(rec.seed) + '</div>';
+    if (!r.revealed) {
+      html += '<p class="muted">' + t('Oyun sürüyor; anahtar henüz açılmadı.', 'The game is still on; the key is not revealed yet.') + '</p></div>';
+      out.innerHTML = html;
+      return;
+    }
+    const wrong = r.throws.filter((x) => !x.ok).length;
+    html += '<label>' + t('ANAHTAR', 'KEY') + '</label><div class="hash">' + esc(rec.key) + '</div>' +
+      '<p class="' + (r.sealOk ? 'ok' : 'bad') + '">' + (r.sealOk
+        ? t('SHA-256(anahtar) mühre eşit ✓', 'SHA-256(key) equals the seal ✓')
+        : t('SHA-256(anahtar) mühre EŞİT DEĞİL ✗', 'SHA-256(key) does NOT equal the seal ✗')) + '</p>' +
+      '<p class="' + (wrong === 0 ? 'ok' : 'bad') + '">' + (wrong === 0
+        ? t(r.throws.length + ' atışın hepsi tuttu ✓', 'All ' + r.throws.length + ' throws match ✓')
+        : t(r.throws.length + ' atıştan ' + wrong + ' tanesi tutmadı ✗', wrong + ' of ' + r.throws.length + ' throws do not match ✗')) + '</p>';
+    if (r.finds.length) {
+      const bf = r.finds.filter((f) => !f.ok).length;
+      html += '<p class="' + (bf === 0 ? 'ok' : 'bad') + '">' + (bf === 0
+        ? t(r.finds.length + ' buluntu teklifi mühürle aynı ✓', 'All ' + r.finds.length + ' find offers match the seal ✓')
+        : t(bf + ' buluntu teklifi tutmadı ✗', bf + ' find offers do not match ✗')) + '</p>';
+    }
+    if (r.intents.length) {
+      const bi = r.intents.filter((i) => !i.ok).length;
+      html += '<p class="' + (bi === 0 ? 'ok' : 'bad') + '">' + (bi === 0
+        ? t(r.intents.length + ' niyet mührü açıldı ve tuttu ✓', 'All ' + r.intents.length + ' sealed intents open and match ✓')
+        : t(bi + ' niyet mührü tutmadı ✗', bi + ' sealed intents do not match ✗')) + '</p>';
+      html += '<div class="rolls">' + r.intents.map((i) => '<span class="roll' + (i.ok ? '' : ' badroll') + '">' + i.round + '.' + i.index + ' <b>' + esc(i.text) + '</b> ' + (i.ok ? '✓' : '✗') + '</span>').join('') + '</div>';
+    }
+    html += '<div class="rolls">' + r.throws.map((x) =>
+      '<span class="roll' + (x.ok ? '' : ' badroll') + '" title="' + esc(t('hesaplanan ', 'computed ') + x.got.join('')) + '">' +
+      (x.seat + 1) + '·' + (x.n + 1) + ' <b>' + x.want.join('') + '</b> ' + (x.ok ? '✓' : '✗ ' + x.got.join('')) + '</span>').join('') + '</div>';
+    html += '<p style="margin-top:16px"><span class="stamp" style="' + (r.ok ? 'border-color:var(--ok);color:var(--ok)' : '') + '">' +
+      (r.ok ? t('DOĞRULANDI', 'VERIFIED') : t('TUTMADI', 'MISMATCH')) + '</span></p></div>';
+    out.innerHTML = html;
+  });
+
+  $('manual').addEventListener('click', async () => {
+    const out = $('manualOut');
+    try {
+      const key = Muhurdar.hexToBytes($('mkey').value);
+      const n = Number($('mindex').value || 0);
+      const w = Math.max(1, Math.min(6, Number($('mwidth').value || 5)));
+      const msg = Muhurdar.normalizeSeed($('mseed').value) + ':' + $('mstream').value.trim() + ':' + n;
+      const { dice, trace } = await Muhurdar.faces(key, msg, w);
+      let html = '';
+      for (const step of trace) {
+        html += '<label>HMAC-SHA256(key, "' + esc(step.message) + '")</label><div class="hash">' +
+          step.used.map((b) => '<span class="byte ' + (b < 0 ? 'skip' : 'use') + '">' + Math.abs(b).toString(16).padStart(2, '0') + '</span>').join('') +
+          '<span class="byte">' + esc(step.digest.slice(step.used.length * 2)) + '</span></div>';
+        html += '<p class="muted">' + step.used.filter((b) => b >= 0).map((b) => b + ' % 6 + 1 = ' + (b % 6 + 1)).join(' · ') + '</p>';
+      }
+      html += '<p><span class="stamp">' + t('YUVALAR', 'SLOTS') + ' ' + dice.join(' – ') + '</span></p>';
+      out.innerHTML = html;
+    } catch (e) {
+      out.innerHTML = '<p class="bad">' + esc(e.message) + '</p>';
+    }
+  });
+
+  // Opened from the app with a record: verify it at once.
+  if ($('file').value.trim()) $('verify').click();
+})();
+</script>
+</body>
+</html>
