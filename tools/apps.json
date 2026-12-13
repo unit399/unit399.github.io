@@ -22,7 +22,8 @@
     "bedesten",
     "ginkgo",
     "derken",
-    "tovanta"
+    "tovanta",
+    "zemberek"
   ],
   "sections": [
     {
@@ -78,6 +79,26 @@
           "privacy": {
             "tr": "/lantern-courtyard/",
             "en": "/lantern-courtyard/"
+          }
+        },
+        {
+          "slug": "zemberek",
+          "name": {
+            "tr": "Zemberek",
+            "en": "Zemberek"
+          },
+          "kind": {
+            "tr": "Nonogram",
+            "en": "Nonogram"
+          },
+          "blurb": {
+            "tr": "Kedilerin atölyesinde resimli bulmaca çöz; her resim 3B oyuncak olur. Can ve süre yok.",
+            "en": "Picture logic puzzles in a cats' toy workshop; each one becomes a 3D toy. No lives, no timers."
+          },
+          "play": "com.zemberek",
+          "privacy": {
+            "tr": "/zemberek/privacy/",
+            "en": "/zemberek/privacy/"
           }
         },
         {
