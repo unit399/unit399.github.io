@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Destek · Support · Mühürdar</title>
+    <meta name="description" content="Mühürdar için yardım ve iletişim: mühürlü, doğrulanabilir zarlarla çevrimdışı zar oyunları. Help and contact for Mühürdar, offline dice games with sealed, verifiable dice." />
+    <style>
+      :root {
+        --desk: #cdb48c;
+        --paper: #f7eedb;
+        --edge: #bf9f6e;
+        --text: #2b1d12;
+        --muted: #6b5540;
+        --stamp: #a8432a;
+        --tape: #fdf8ec;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --desk: #1c140d;
+          --paper: #2b2118;
+          --edge: #4d3c2c;
+          --text: #f0e4cc;
+          --muted: #b4a284;
+          --stamp: #e07a5a;
+          --tape: #20180f;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--desk); }
+      body {
+        margin: 0;
+        padding: 2rem 1rem 5rem;
+        background: var(--desk);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-text-size-adjust: 100%;
+      }
+      main {
+        max-width: 44rem;
+        margin: 0 auto;
+        background: var(--paper);
+        border: 1px solid var(--edge);
+        border-radius: 8px;
+        padding: 2rem 1.5rem 2.5rem;
+        box-shadow: 2px 8px 20px rgba(0, 0, 0, 0.22), 0 1px 2px rgba(0, 0, 0, 0.15);
+      }
+      header { border-bottom: 1px solid var(--edge); padding-bottom: 1.4rem; margin-bottom: 2rem; }
+      .wordmark {
+        display: inline-block;
+        transform: rotate(-3deg);
+        border: 3px solid var(--stamp);
+        color: var(--stamp);
+        border-radius: 50% / 40%;
+        padding: 0.1rem 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        font-size: 0.95rem;
+        margin: 0 0 0.9rem;
+      }
+      h1 { font-size: 1.85rem; line-height: 1.25; margin: 0 0 0.4rem; }
+      h2 { font-size: 1.15rem; margin: 2.1rem 0 0.55rem; letter-spacing: 0.01em; }
+      .updated, .langs { color: var(--muted); font-size: 0.95rem; margin: 0; }
+      .langs a { margin-right: 1rem; }
+      h3 { font-size: 1.02rem; margin: 1.4rem 0 0.3rem; }
+      .summary {
+        background: var(--tape);
+        border: 1px solid var(--edge);
+        border-radius: 6px;
+        padding: 1rem 1.2rem;
+        margin: 1.2rem 0 0;
+        box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.12);
+      }
+      ul { padding-left: 1.3rem; }
+      li { margin: 0.3rem 0; }
+      a { color: var(--stamp); }
+      section + section { border-top: 1px solid var(--edge); margin-top: 3.5rem; padding-top: 2rem; }
+      footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="wordmark">MÜHÜRDAR</p>
+        <h1>Destek · Support</h1>
+        <p class="langs"><a href="#tr">Türkçe</a><a href="#en">English</a> · <a href="../">Gizlilik / Privacy</a> · <a href="../dogrula/">Zar doğrulayıcı / Dice verifier</a></p>
+      </header>
+
+      <section id="tr" lang="tr">
+        <div class="summary">
+          Soru, sorun ya da önerin mi var?
+          <a href="mailto:okan.cilingiroglu@gmail.com?subject=M%C3%BCh%C3%BCrdar">okan.cilingiroglu@gmail.com</a> adresine yaz.
+          Telefon modelini ve uygulama sürümünü (mağaza sayfasında yazar) belirtirsen sevinirim. Zarla ilgili bir
+          soruysa kazı fişini de ekle (<em>Kazı fişleri</em> → oyun → <em>Fişi kopyala</em>). Genellikle birkaç gün içinde cevap veririm.
+        </div>
+
+        <h2>Sık sorulan sorular</h2>
+
+        <h3>Hangi oyunlar var?</h3>
+        <p>Kızma Birader, Beşli Zar, 10.000 ve Yalancı Zar; bir de 10.000 ile oynanan tek kişilik Kazı Sezonu. Hepsi internetsiz oynanır, hesap gerekmez.</p>
+
+        <h3>Kaç kişi oynayabilir?</h3>
+        <p>Kızma Birader, Beşli Zar ve 10.000'de en fazla dört oyuncu: tek telefonda arkadaşlarınla sırayla ya da botlara karşı. Yalancı Zar'da zarlar gizli olduğu için sen bir ile üç bota karşı oynarsın. Meydan okuma ve Kazı Sezonu tek kişiliktir.</p>
+
+        <h3>Zarlar hileli mi? Nasıl kontrol ederim?</h3>
+        <p>Her oyundan önce zarlar gizli bir anahtara bağlanır ve bu anahtarın SHA-256 mührü ekranda görünür. Sonra sen mühür taşını fırçalarak ya da kendi cümleni yazarak tohum verirsin. Oyun bitince anahtar açılır; kazı fişi mührü ve her atışı tek tek yeniden hesaplar. Aynı hesabı, uygulamayla hiç kod paylaşmayan açık kaynaklı <a href="../dogrula/">web doğrulayıcıda</a> da yapabilirsin: fişi kopyala, sayfaya yapıştır.</p>
+
+        <h3>Botlar zarları görüyor mu?</h3>
+        <p>Hayır. Botlar yalnızca masayı ve atılmış zarları görür. Yalancı Zar'da botların niyetleri de mühürlenir ve tur sonunda açılır.</p>
+
+        <h3>Meydan okuma kodu nedir?</h3>
+        <p>Beşli Zar ya da 10.000 için birkaç harflik bir kod üretirsin; kodu giren herkes aynı zarlarla oynar ve skorlarınızı karşılaştırırsınız. Kodu kime göndereceğin sana kalmış; internet gerekmez.</p>
+
+        <h3>Kazı fişlerim, rekorlarım ve ayarlarım nerede saklanıyor?</h3>
+        <p>Yalnızca telefonunda, uygulamanın kendi depolama alanında: en fazla 80 kazı fişi, rekorların, meydan okuma sonuçların, zar istatistiklerin ve ayarların. Hesap ve bulut yedeği yoktur; uygulamayı silersen bunlar da silinir ve başka bir telefona taşınmaz. Süren bir oyun kaydedilmez.</p>
+
+        <h3>Reklam görecek miyim?</h3>
+        <p>Yalnızca bir oyun bittikten sonra, sonuç ekranından çıkarken: ilk üç oyunda hiç, sonra en fazla iki oyunda bir; oyunun ortasında asla. Ödüllü reklam, ek atış, yeniden atma ya da “izle, devam et” yoktur. Zarlar, doğrulama, istatistikler ve şans analizi hiçbir zaman reklama bağlı değildir.</p>
+
+        <h3>Reklamsız'ı satın aldım. Yeni telefonda nasıl geri alırım?</h3>
+        <p>Uygulamayı aynı Apple Kimliği ile kur, ana ekranda <em>Reklamsız</em>'a dokun ve <em>Satın alımları geri yükle</em>'ye bas. Satın alma tek seferliktir ve bütün reklamları kaldırır; başka hiçbir şey satılmaz. İadeleri Apple yapar: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+        <h3>Uygulama hangi dilde?</h3>
+        <p>Türkçe ve İngilizce. Varsayılan olarak telefonunun dilini izler; <em>Ayarlar → Dil</em>'den değiştirebilirsin.</p>
+
+        <h3>Reklam izni seçimimi nasıl değiştiririm?</h3>
+        <p><em>Ayarlar → Reklam gizlilik seçenekleri</em>. Uygulama izleme izni (App Tracking Transparency) istemez; iPhone'unun reklam kimliği okunmaz.</p>
+
+        <h3>Gizlilik</h3>
+        <p><a href="../">Gizlilik politikasını</a> oku.</p>
+      </section>
+
+      <section id="en" lang="en">
+        <div class="summary">
+          Questions, problems or ideas? Write to
+          <a href="mailto:okan.cilingiroglu@gmail.com?subject=M%C3%BCh%C3%BCrdar">okan.cilingiroglu@gmail.com</a>.
+          Please mention your phone model and the app version (shown on the store page). If it is about the dice,
+          add the dig record too (<em>Dig records</em> → game → <em>Copy the record</em>). I usually reply within a few days.
+        </div>
+
+        <h2>Frequently asked questions</h2>
+
+        <h3>Which games are inside?</h3>
+        <p>Kızma Birader, Five Dice, 10,000 and Liar's Dice, plus Dig Season, a solo run played with 10,000. All of them play offline and need no account.</p>
+
+        <h3>How many people can play?</h3>
+        <p>Up to four players in Kızma Birader, Five Dice and 10,000: friends taking turns on one phone, or bots. In Liar's Dice the dice are hidden, so you play against one to three bots. Challenges and Dig Season are for one player.</p>
+
+        <h3>Are the dice rigged? How do I check?</h3>
+        <p>Before every game the dice are bound to a secret key, and the key's SHA-256 seal is shown on screen. Then you give your own seed by brushing the seal stone or typing a phrase. When the game ends the key is revealed, and the dig record recomputes the seal and every throw one by one. You can do the same check in the open-source <a href="../dogrula/">web verifier</a>, which shares no code with the app: copy the record and paste it in.</p>
+
+        <h3>Can the bots see the dice?</h3>
+        <p>No. The bots see only the table and the dice already thrown. In Liar's Dice the bots' intentions are sealed too and opened after the round.</p>
+
+        <h3>What is a challenge code?</h3>
+        <p>You make a code of a few letters for Five Dice or 10,000; everyone who enters it plays with the same dice, and you compare scores. Whom you send it to is up to you; no internet is needed.</p>
+
+        <h3>Where are my dig records, bests and settings kept?</h3>
+        <p>Only on your phone, in the app's own storage: up to 80 dig records, your bests, challenge results, dice statistics and settings. There is no account and no cloud backup, so deleting the app erases them, and they do not move to another phone. A game in progress is not saved.</p>
+
+        <h3>Will I see ads?</h3>
+        <p>Only after a game has finished, as you leave the result screen: never in your first three games, then at most once every two games, and never mid-game. There are no rewarded ads, no extra throws, no re-rolls and no “watch to continue”. The dice, verification, statistics and the luck analysis are never tied to an ad.</p>
+
+        <h3>I bought No ads. How do I get it back on a new phone?</h3>
+        <p>Install the app with the same Apple Account, tap <em>No ads</em> on the home screen, then <em>Restore purchases</em>. The purchase is one-time and removes every ad; nothing else is sold. Refunds are handled by Apple: <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+        <h3>Which languages does it speak?</h3>
+        <p>Turkish and English. By default it follows your phone's language; change it under <em>Settings → Language</em>.</p>
+
+        <h3>How do I change my ad consent?</h3>
+        <p><em>Settings → Ad privacy choices</em>. The app does not ask for tracking permission (App Tracking Transparency), and your iPhone's advertising identifier is never read.</p>
+
+        <h3>Privacy</h3>
+        <p>Read the <a href="../">privacy policy</a>.</p>
+      </section>
+
+      <footer>Mühürdar · Mühürlü zar oyunları / Sealed dice games</footer>
+    </main>
+  </body>
+</html>
