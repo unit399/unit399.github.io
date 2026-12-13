@@ -354,6 +354,23 @@ a.tile:focus-visible {
   border-radius: 11% / 23%;
 }
 
+/* Two by two when even a wide tile would leave the last row short. */
+.tile-big {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+  /* About the corner of a square tile: 23% of one tile, half that of two. */
+  border-radius: 11%;
+}
+
+.tile-big span:first-child {
+  font-size: clamp(0.95rem, 2.6vw, 1.5rem);
+}
+
+.tile-big span:last-child {
+  font-size: clamp(1.6rem, 5vw, 2.7rem);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tile {
     animation: set-tile 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;

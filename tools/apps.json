@@ -22,6 +22,8 @@
     "lantern-courtyard",
     "bedesten",
     "ilinti",
+    "muhurdar",
+    "velhasil",
     "derken",
     "tovanta",
     "zemberek",
@@ -101,6 +103,25 @@
           "privacy": {
             "tr": "/ilinti/privacy/",
             "en": "/ilinti/privacy/"
+          }
+        },
+        {
+          "slug": "velhasil",
+          "name": {
+            "tr": "Velhasıl",
+            "en": "Velhasıl"
+          },
+          "kind": {
+            "tr": "Çengel bulmaca",
+            "en": "Turkish crossword"
+          },
+          "blurb": {
+            "tr": "Şekerci kutusunda Türkçe çengel bulmaca: tanımlar çikolatada, harfler lokumda. Her gün bir mini; can yok, kilitli bulmaca yok.",
+            "en": "A Turkish arrowword crossword in a sweet-shop box: clues on chocolate, letters of lokum. A daily mini; no lives, no locked puzzles."
+          },
+          "privacy": {
+            "tr": "/velhasil/privacy/#tr",
+            "en": "/velhasil/privacy/"
           }
         },
         {
@@ -245,6 +266,25 @@
           "privacy": {
             "tr": "/katakulli/privacy/",
             "en": "/katakulli/privacy/"
+          }
+        },
+        {
+          "slug": "muhurdar",
+          "name": {
+            "tr": "Mühürdar",
+            "en": "Mühürdar"
+          },
+          "kind": {
+            "tr": "Zar oyunları",
+            "en": "Dice games"
+          },
+          "blurb": {
+            "tr": "Kızma Birader, Beşli Zar, 10.000 ve Yalancı Zar, internetsiz. Zarlar oyundan önce mühürlenir; oyun bitince denetle.",
+            "en": "Kızma Birader (Ludo), Five Dice, 10,000 and Liar's Dice, offline. The dice are sealed before you play; check every roll."
+          },
+          "privacy": {
+            "tr": "/muhurdar-legal/",
+            "en": "/muhurdar-legal/#en"
           }
         },
         {

@@ -6,6 +6,9 @@ icon in assets/icons/<slug>.webp, add an entry to tools/apps.json (and its slug 
 panel_order), then run:
 
     python tools/build_home.py
+
+An entry with neither "play" nor "appstore" stays off the page, so a coming app
+can wait there, ready: give it a store link and run the script again.
 """
 
 import html
@@ -15,6 +18,22 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "tools" / "apps.json").read_text(encoding="utf-8"))
 SITE = DATA["site"].rstrip("/")
+
+
+def is_live(app):
+    """An app goes on the page once it has a store link. Until then its entry
+    can wait in apps.json and panel_order, ready: add "play" or "appstore"."""
+    return bool(app.get("play") or app.get("appstore"))
+
+
+KNOWN = {app["slug"] for sec in DATA["sections"] for app in sec["apps"]}
+UNKNOWN = [slug for slug in DATA["panel_order"] if slug != "*" and slug not in KNOWN]
+if UNKNOWN:
+    raise SystemExit(f"panel_order names apps that are not in apps.json: {', '.join(UNKNOWN)}")
+for sec in DATA["sections"]:
+    sec["apps"] = [app for app in sec["apps"] if is_live(app)]
+LIVE = {app["slug"] for sec in DATA["sections"] for app in sec["apps"]}
+DATA["panel_order"] = [slug for slug in DATA["panel_order"] if slug == "*" or slug in LIVE]
 DEV = DATA["developer"]
 
 PLAY = "https://play.google.com/store/apps/details?id={}"
@@ -170,25 +189,38 @@ def page(lang):
     if missing:
         raise SystemExit(f"panel_order is missing: {', '.join(sorted(missing))}")
     # Pick a column count that fills the panel's last row. If none does, the
-    # unit399 tile takes two cells and we try again; failing that, five columns.
-    def fill(cells):
-        return next((c for c in (5, 4, 6) if cells % c == 0), None)
+    # unit399 tile grows, first to two cells wide, then to two by two, and we
+    # try again; failing that, five columns.
+    def fill(cells, prefer=(5, 4, 6)):
+        return next((c for c in prefer if cells % c == 0), None)
 
-    cols, wide = fill(len(order)), False
-    if cols is None and "*" in order and fill(len(order) + 1):
-        cols, wide = fill(len(order) + 1), True
-        if order.index("*") % cols == cols - 1:
-            raise SystemExit(
-                "panel_order: the unit399 tile is two cells wide here and must not "
-                f"start in the last of the {cols} columns; move '*'"
-            )
+    cols, mark = fill(len(order)), ""
+    if cols is None and "*" in order:
+        at = order.index("*")
+        for extra, grow, prefer in ((1, "tile-wide", (5, 4, 6)), (3, "tile-big", (5, 6, 4))):
+            cells = len(order) + extra
+            cols = fill(cells, prefer)
+            if cols is None:
+                continue
+            mark = grow
+            if at % cols == cols - 1:
+                raise SystemExit(
+                    "panel_order: the unit399 tile is two cells wide here and must not "
+                    f"start in the last of the {cols} columns; move '*'"
+                )
+            if grow == "tile-big" and at // cols >= cells // cols - 1:
+                raise SystemExit(
+                    "panel_order: the unit399 tile is two cells tall here and must not "
+                    f"start in the last of the {cells // cols} rows; move '*'"
+                )
+            break
     cols = cols or 5
 
     tiles = []
     for index, slug in enumerate(order):
         if slug == "*":
             tiles.append(
-                f'<span class="tile tile-mark{" tile-wide" if wide else ""}" '
+                f'<span class="tile tile-mark{" " + mark if mark else ""}" '
                 f'style="--i:{index}" aria-hidden="true">'
                 f"<span>unit</span><span>399</span></span>"
             )
