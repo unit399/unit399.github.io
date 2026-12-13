@@ -283,6 +283,7 @@
             "tr": "Kızma Birader, Beşli Zar, 10.000 ve Yalancı Zar, internetsiz. Zarlar oyundan önce mühürlenir; oyun bitince denetle.",
             "en": "Kızma Birader (Ludo), Five Dice, 10,000 and Liar's Dice, offline. The dice are sealed before you play; check every roll."
           },
+          "play": "com.muhurdar",
           "privacy": {
             "tr": "/muhurdar-legal/",
             "en": "/muhurdar-legal/#en"
