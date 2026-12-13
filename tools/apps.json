@@ -24,6 +24,7 @@
     "ilinti",
     "muhurdar",
     "velhasil",
+    "megerse",
     "derken",
     "tovanta",
     "zemberek",
@@ -123,6 +124,26 @@
           "privacy": {
             "tr": "/velhasil/privacy/#tr",
             "en": "/velhasil/privacy/"
+          }
+        },
+        {
+          "slug": "megerse",
+          "name": {
+            "tr": "Meğerse",
+            "en": "Meğerse"
+          },
+          "kind": {
+            "tr": "Mantık bulmacası",
+            "en": "Deduction puzzles"
+          },
+          "blurb": {
+            "tr": "Taş kuş köşkünde yüzüğü kim aldı? Kuşları dinle, olmayacak yerleri ele. Her gün yeni bir vaka; can ve süre yok.",
+            "en": "Who took the ring in the stone bird palace? Hear the birds out and rule out the impossible. A new case every day; no lives, no timers."
+          },
+          "play": "com.megerse",
+          "privacy": {
+            "tr": "/megerse/privacy/#tr",
+            "en": "/megerse/privacy/"
           }
         },
         {
