@@ -20,10 +20,11 @@
     "hasbelkader",
     "lantern-courtyard",
     "bedesten",
-    "ginkgo",
+    "ilinti",
     "derken",
     "tovanta",
-    "zemberek"
+    "zemberek",
+    "ginkgo"
   ],
   "sections": [
     {
@@ -79,6 +80,26 @@
           "privacy": {
             "tr": "/lantern-courtyard/",
             "en": "/lantern-courtyard/"
+          }
+        },
+        {
+          "slug": "ilinti",
+          "name": {
+            "tr": "İlinti",
+            "en": "İlinti"
+          },
+          "kind": {
+            "tr": "Kelime pasyansı",
+            "en": "Word solitaire"
+          },
+          "blurb": {
+            "tr": "Kelime kartlarını kümelerine diz; biten her küme gece göğünde takımyıldız olur. Can ve süre yok.",
+            "en": "Sort word cards into groups; each finished group becomes a constellation in the night sky. No lives, no timers."
+          },
+          "appstore": "6846502295",
+          "privacy": {
+            "tr": "/ilinti/privacy/",
+            "en": "/ilinti/privacy/"
           }
         },
         {

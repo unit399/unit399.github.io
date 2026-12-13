@@ -12,7 +12,7 @@ The home page that lists every unit399 app with its store links, plus a few priv
 
 1. Save its icon as `assets/icons/<slug>.webp`.
 2. Add an entry to the right section of `tools/apps.json`: `slug`, `name`, `kind`, `blurb` (each in
-   `tr` and `en`), `play` (the package name), `appstore` (the numeric App Store id, if any) and
+   `tr` and `en`), `play` (the package name, if any), `appstore` (the numeric App Store id, if any) and
    `privacy` (a path on unit399.github.io). `page` is optional.
 3. Add the slug to `panel_order` (`*` is the unit399 tile). The panel uses 5, 4 or 6 columns,
    whichever fills the last row. If none does, the unit399 tile becomes two cells wide (it must

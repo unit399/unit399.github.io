@@ -104,10 +104,12 @@ def tile(app, lang, index, prefix):
 def card(app, lang, prefix):
     t = TEXT[lang]
     name = app["name"][lang]
-    links = [
-        f'<a class="store" href="{e(PLAY.format(app["play"]))}" '
-        f'aria-label="{e(t["on_store"].format(name=name, store="Google Play"))}">Google Play</a>'
-    ]
+    links = []
+    if app.get("play"):
+        links.append(
+            f'<a class="store" href="{e(PLAY.format(app["play"]))}" '
+            f'aria-label="{e(t["on_store"].format(name=name, store="Google Play"))}">Google Play</a>'
+        )
     if app.get("appstore"):
         links.append(
             f'<a class="store" href="{e(APPSTORE.format(app["appstore"]))}" '
