@@ -26,6 +26,8 @@
     "velhasil",
     "megerse",
     "nitekim",
+    "yazgi",
+    "dehliz",
     "derken",
     "tovanta",
     "zemberek",
@@ -165,6 +167,46 @@
           "privacy": {
             "tr": "/nitekim/privacy/#tr",
             "en": "/nitekim/privacy/"
+          }
+        },
+        {
+          "slug": "yazgi",
+          "name": {
+            "tr": "Yazgı",
+            "en": "Yazgı"
+          },
+          "kind": {
+            "tr": "Çevir ve yaz bulmacası",
+            "en": "Flip & write puzzle"
+          },
+          "blurb": {
+            "tr": "Kartı çevir, şeklini tezhip defterine çiz; sayfa dolunca yazgın sayılır. Herkese aynı mühürlü günlük deste, internetsiz.",
+            "en": "Flip a card and draw its shape into an illuminated notebook; when the page is full, your fate is counted. One sealed daily deck for everyone, offline."
+          },
+          "play": "com.yazgi",
+          "privacy": {
+            "tr": "/yazgi/privacy/#tr",
+            "en": "/yazgi/privacy/"
+          }
+        },
+        {
+          "slug": "dehliz",
+          "name": {
+            "tr": "Dehliz",
+            "en": "Dehliz"
+          },
+          "kind": {
+            "tr": "Kart zindanı",
+            "en": "Card dungeon"
+          },
+          "blurb": {
+            "tr": "Kuyunun dibindeki dehlize in: 3×3 kartın ortasında her adım bir kavga, bir iksir ya da bir tuzak. Yedi kat, mühürlü desteler, internetsiz.",
+            "en": "Go down the dark passage at the bottom of the well: on a 3×3 grid of cards, every step is a fight, a potion or a trap. Seven floors, sealed decks, offline."
+          },
+          "play": "com.dehliz",
+          "privacy": {
+            "tr": "/dehliz/privacy/#tr",
+            "en": "/dehliz/privacy/"
           }
         },
         {
