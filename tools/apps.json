@@ -25,6 +25,7 @@
     "muhurdar",
     "velhasil",
     "megerse",
+    "nitekim",
     "derken",
     "tovanta",
     "zemberek",
@@ -144,6 +145,26 @@
           "privacy": {
             "tr": "/megerse/privacy/#tr",
             "en": "/megerse/privacy/"
+          }
+        },
+        {
+          "slug": "nitekim",
+          "name": {
+            "tr": "Nitekim",
+            "en": "Nitekim"
+          },
+          "kind": {
+            "tr": "Mangala ve dama",
+            "en": "Mancala & checkers"
+          },
+          "blurb": {
+            "tr": "Dere yatağında mangala, Türk daması ve Dokuz Taş: doğru kurallar, gerçekten düşünen rakip. Rakip her hamlesinin nedenini söyler; internetsiz.",
+            "en": "Mangala, Turkish draughts and Nine Men's Morris in a streambed: real rules and a rival that really thinks, and tells you why it moved. Offline."
+          },
+          "play": "com.nitekim",
+          "privacy": {
+            "tr": "/nitekim/privacy/#tr",
+            "en": "/nitekim/privacy/"
           }
         },
         {
