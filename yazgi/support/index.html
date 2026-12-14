@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Destek · Support · Yazgı</title>
+    <meta name="description" content="Help for Yazgı, an offline flip and write puzzle: how to play, the sealed daily deck, progress, ads, purchases and contact." />
+    <style>
+      :root {
+        --bg: #f6f7f8;
+        --surface: #ffffff;
+        --border: #e2e5e9;
+        --text: #1b1f24;
+        --text-secondary: #5c6570;
+        --accent: #2f6f5e;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f131a;
+          --surface: #1a202b;
+          --border: #2c3442;
+          --text: #eef1f5;
+          --text-secondary: #a7b0bf;
+          --accent: #9fd6bf;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 2rem 1.25rem 5rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.65;
+        -webkit-text-size-adjust: 100%;
+      }
+      main { max-width: 44rem; margin: 0 auto; }
+      header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2.5rem; }
+      .wordmark { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 0.5rem; }
+      h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 0.4rem; }
+      h2 { font-size: 1.2rem; margin: 2.2rem 0 0.6rem; }
+      .updated, .langs { color: var(--text-secondary); font-size: 0.95rem; margin: 0; }
+      .langs a { margin-right: 1rem; }
+      .summary { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; margin: 1.5rem 0 0; }
+      ul { padding-left: 1.3rem; }
+      li { margin: 0.3rem 0; }
+      a { color: var(--accent); }
+      section + section { border-top: 1px solid var(--border); margin-top: 4rem; padding-top: 2rem; }
+      h3 { font-size: 1.02rem; margin: 1.4rem 0 0.3rem; }
+      footer { margin-top: 3rem; color: var(--text-secondary); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="wordmark">Yazgı</p>
+        <h1>Destek · Support</h1>
+        <p class="langs"><a href="#tr">Türkçe</a><a href="#en">English</a> · <a href="../privacy/">Gizlilik / Privacy</a> · <a href="../dogrula/">Doğrulayıcı / Verifier</a></p>
+      </header>
+
+      <section id="tr" lang="tr">
+        <div class="summary">
+          Soru, sorun ya da önerin mi var? <a href="mailto:okan.cilingiroglu@gmail.com?subject=Yazg%C4%B1">okan.cilingiroglu@gmail.com</a> adresine yaz.
+          Telefon modelini ve uygulama sürümünü (<em>Ayarlar</em>'ın en altında yazar) belirtirsen sevinirim. Bir koşuyla
+          ilgiliyse koşu kodunu ya da günlük koşunun tarihini ekle. Genellikle birkaç gün içinde cevap veririm.
+        </div>
+
+        <h2>Sık sorulan sorular</h2>
+
+        <h3>Nasıl oynanır?</h3>
+        <p>Bir kart çevrilir: bir ya da iki şekil, bir ya da iki renk gösterir. Birini seç, sayfaya dokun, sürükle, döndür ya da aynala ve <em>Yerleştir</em>'e bas. Her sayfa üç kuralla sayılır; hedefi geçersen sayfa çevrilir, dördüncü sayfa kendi kuralı olan bir boss sayfasıdır. Ana sayfadaki <em>Nasıl oynanır</em> kuralları anlatır; öğreticiyi <em>Ayarlar → Öğreticiyi yeniden göster</em> ile yeniden açabilirsin.</p>
+
+        <h3>Mürekkep ne işe yarar?</h3>
+        <p>Bir damla mürekkeple son hamleni geri alır ya da elindeki kartı değiştirirsin. Hedefi 1,5 kat geçersen damla kazanırsın; sayfa aralarında mürekkep de seçebilirsin.</p>
+
+        <h3>Günün yazgısı ve mühür nedir?</h3>
+        <p>Günün yazgısı herkese aynı deste, aynı sıradır; her gün bir deneme hakkın var, sonra istediğin kadar pratik yapabilirsin. O günün kartları önceden yayımlanan bir mühre bağlıdır. Ertesi gün anahtar açılır: <em>Mühür odası</em>'nda ya da <a href="../dogrula/">açık kaynak doğrulayıcıda</a> kartların değişmediğini kendin denetleyebilirsin.</p>
+
+        <h3>Kademeler nasıl açılır?</h3>
+        <p>Bir kademede koşuyu kazanınca bir sonraki kademe açılır ve kalıcıdır. 1–2. kademeler herkese açıktır; 3–8. kademeler, 8×8 ve 9×9 sayfalar, sonsuz sayfalar, tohumla oyun ve geçmiş günler <em>Tam sürüm</em> ile gelir.</p>
+
+        <h3>İlerlemem nerede saklanıyor? Yeni telefona nasıl taşırım?</h3>
+        <p>Yalnızca telefonunda, uygulamanın kendi depolama alanında. Hesap ve bulut yedeği yoktur. Taşımak için eski telefonda <em>Ayarlar → Yedek kodu → Kodu kopyala</em>, yeni telefonda <em>Koddan yükle</em>. Uygulamayı silersen ilerleme de silinir.</p>
+
+        <h3>Reklam görecek miyim?</h3>
+        <p>Tam ekran reklam yalnızca biten bir serbest koşunun özetinden çıkarken, en fazla 4 dakikada bir çıkar. Koşu sırasında, ilk 3 serbest koşunda, günlük koşudan ve iki kişilik oyundan sonra hiç çıkmaz. <em>Tam sürüm</em> reklamları kaldırır.</p>
+
+        <h3>Tam sürümü ya da bir görünümü aldım. Yeni telefonda nasıl geri alırım?</h3>
+        <p>Uygulamayı aynı mağaza hesabıyla kur (iPhone'da Apple Hesabı, Android'de Google hesabı), <em>Dükkân</em>'ı aç ve en alttaki <em>Satın alımları geri yükle</em>'ye bas. Satın almalar tek seferliktir, abonelik yoktur. İadeleri mağaza yapar: iPhone'da <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+        <h3>Görünümler neyi değiştirir?</h3>
+        <p>İznik çini atölyesi ve Kapadokya vadi defteri yalnızca defterin renklerini ve çizimini değiştirir; kurallar ve kartlar aynıdır.</p>
+
+        <h3>Uygulama hangi dilde?</h3>
+        <p>Türkçe ve İngilizce. Varsayılan olarak telefonunun dilini izler; <em>Ayarlar → Dil</em>'den değiştirebilirsin.</p>
+
+        <h3>Reklam izni seçimimi nasıl değiştiririm?</h3>
+        <p><em>Ayarlar → Reklam gizlilik seçenekleri</em> (Google'ın rıza kurallarının geçerli olduğu ülkelerde görünür). iPhone'da uygulama izleme izni (App Tracking Transparency) istemez; reklam kimliği okunmaz.</p>
+
+        <h3>Gizlilik</h3>
+        <p><a href="../privacy/">Gizlilik politikasını</a> oku.</p>
+      </section>
+
+      <section id="en" lang="en">
+        <div class="summary">
+          Questions, problems or ideas? Write to <a href="mailto:okan.cilingiroglu@gmail.com?subject=Yazg%C4%B1">okan.cilingiroglu@gmail.com</a>.
+          Please mention your phone model and the app version (shown at the bottom of <em>Settings</em>). If it is about a run,
+          add its run code or the date of the daily run. I usually reply within a few days.
+        </div>
+
+        <h2>Frequently asked questions</h2>
+
+        <h3>How do I play?</h3>
+        <p>A card flips: it shows one or two shapes and one or two colours. Pick one, tap the page, drag, turn or flip it, and tap <em>Draw</em>. Each page scores by three rules; beat the target to turn the page, and the fourth page is a boss page with a rule of its own. <em>How to play</em> on the home page explains the rules; <em>Settings → Show the tutorial again</em> brings the tutorial back.</p>
+
+        <h3>What is ink for?</h3>
+        <p>One drop of ink undoes your last move or swaps the card in hand. Beat a page's target by half again and you earn drops; you can also pick ink between pages.</p>
+
+        <h3>What are today's fate and the seal?</h3>
+        <p>Today's fate is the same deck in the same order for everyone; you get one try a day, then practise as much as you like. Each day's cards are bound to a seal published in advance. The next day its key opens, and you can check that the cards never changed in the <em>Seal room</em> or with the <a href="../dogrula/">open-source verifier</a>.</p>
+
+        <h3>How do tiers open?</h3>
+        <p>Win a run on a tier and the next tier opens, for good. Tiers 1–2 are open to everyone; tiers 3–8, 8×8 and 9×9 pages, endless pages, seeded runs and past days come with the <em>Full game</em>.</p>
+
+        <h3>Where is my progress kept? How do I move it to a new phone?</h3>
+        <p>Only on your phone, in the app's own storage. There is no account and no cloud backup. To move it, on the old phone use <em>Settings → Backup code → Copy the code</em>, and on the new one <em>Load from a code</em>. Deleting the app erases your progress.</p>
+
+        <h3>Will I see ads?</h3>
+        <p>A full-screen ad appears only when you leave the summary of a finished free run, at most once every 4 minutes: never during a run, never in your first 3 free runs, never after a daily run or a two-player game. The <em>Full game</em> removes ads.</p>
+
+        <h3>I bought the full game or a look. How do I get it back on a new phone?</h3>
+        <p>Install the app with the same store account (your Apple Account on iPhone, your Google account on Android), open the <em>Shop</em> and tap <em>Restore purchases</em> at the bottom. Purchases are one-time; there are no subscriptions. Refunds are handled by the store: on iPhone at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+
+        <h3>What do the looks change?</h3>
+        <p>The İznik tile workshop and the Cappadocia sketchbook change only the notebook's colours and drawing; the rules and the cards stay the same.</p>
+
+        <h3>Which languages does it speak?</h3>
+        <p>Turkish and English. By default it follows your phone's language; change it under <em>Settings → Language</em>.</p>
+
+        <h3>How do I change my ad consent?</h3>
+        <p><em>Settings → Ad privacy choices</em> (shown in countries where Google's consent rules apply). On iPhone the app does not ask for tracking permission (App Tracking Transparency), and the advertising identifier is never read.</p>
+
+        <h3>Privacy</h3>
+        <p>Read the <a href="../privacy/">privacy policy</a>.</p>
+      </section>
+
+      <footer>Yazgı · Çevir, yaz, mühürle · Flip, write, seal</footer>
+    </main>
+  </body>
+</html>
