@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dehliz doğrulayıcı</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #241710; color: #f3e6cf; margin: 0; padding: 20px; }
+  main { max-width: 760px; margin: auto; }
+  h1 { color: #e2b552; font-family: Georgia, serif; }
+  textarea, input { width: 100%; box-sizing: border-box; background: #3a2616; color: #f3e6cf; border: 1px solid #a07a3a; border-radius: 8px; padding: 10px; font-family: ui-monospace, monospace; }
+  button { margin-top: 10px; background: #e2b552; color: #2a1a0c; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 700; cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-all; background: #1a100a; border: 1px solid #5a4024; border-radius: 8px; padding: 12px; }
+  label { display: block; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dehliz doğrulayıcı</h1>
+  <p>Bir iniş kodu yapıştır. Günlük inişte, oyunun ertesi gün gösterdiği günün anahtarını da yaz.
+  Doğrulayıcı mührü ya da zincir çapasını denetler ve her katın destesini kurar. İnternet gerekmez.</p>
+  <label>İniş kodu <textarea id="code" rows="3" placeholder="DHZ1.…"></textarea></label>
+  <label>Günün anahtarı (yalnız günlük iniş) <input id="key" placeholder="64 haneli onaltılık"></label>
+  <button id="go">Doğrula</button>
+  <pre id="out"></pre>
+  <p>Zincir çapası: <code>212aa34721b15495e54c7caea9db78cec4c445da4059e970afebb4efc703291e</code></p>
+</main>
+<script src="dehliz-verify.js"></script>
+<script>
+  document.getElementById('go').onclick = () => {
+    const out = document.getElementById('out');
+    try {
+      out.textContent = DehlizVerify.report(document.getElementById('code').value, document.getElementById('key').value.trim() || null);
+    } catch (e) {
+      out.textContent = 'Hata: ' + e.message;
+    }
+  };
+</script>
+</body>
+</html>
