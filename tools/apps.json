@@ -7,17 +7,12 @@
   },
   "panel_order": [
     "lumiquilt",
-    "fasilitapp",
     "halvet",
     "yumak",
-    "kocun-cebi",
     "plate-street",
-    "manta",
     "zinhar",
-    "*",
     "katakulli",
     "mamafih",
-    "agilemate",
     "hasbelkader",
     "lantern-courtyard",
     "bedesten",
@@ -29,9 +24,13 @@
     "yazgi",
     "dehliz",
     "derken",
-    "tovanta",
     "zemberek",
-    "ginkgo"
+    "ginkgo",
+    "fasilitapp",
+    "kocun-cebi",
+    "agilemate",
+    "tovanta",
+    "manta"
   ],
   "sections": [
     {
