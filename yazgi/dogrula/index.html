@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazgı · Doğrulayıcı / Verifier</title>
+<meta name="description" content="Yazgı koşu kodlarını tarayıcınızda denetleyen açık kaynak doğrulayıcı. Open-source verifier for Yazgı run codes.">
+<style>
+  :root {
+    --desk: #0f1a33; --desk2: #172649; --paper: #f4ead3; --paper2: #e7d6b0; --edge: #b89a5e;
+    --ink: #2b1d10; --soft: #6b5638; --gold: #d6a636; --gold2: #f8de86; --lapis: #24479b;
+    --lal: #b3322a; --zumrut: #1e7a57; --good: #1e7a57; --bad: #b3322a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--paper);
+    font: 16px/1.5 "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(1200px 700px at 30% -10%, #23386b 0%, var(--desk2) 35%, var(--desk) 100%);
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  header h1 {
+    margin: 0; font: 700 44px/1 "Source Serif 4", Georgia, serif;
+    background: linear-gradient(90deg, var(--gold), var(--gold2), #946a18); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header .sub { color: #c9bea4; }
+  .lang { margin-left: auto; display: flex; gap: 6px; }
+  .lang button { background: transparent; color: var(--paper); border: 1px solid #6e5a35; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  .lang button.on { background: var(--gold); color: #2a1a0c; border-color: var(--gold); }
+  .sheet {
+    background: linear-gradient(135deg, #fbf3df, var(--paper) 50%, var(--paper2)); color: var(--ink);
+    border: 1px solid var(--edge); border-radius: 10px; padding: 18px 20px; margin-top: 18px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.45), inset 0 0 0 4px rgba(214,166,54,.18);
+  }
+  .sheet h2 { margin: 0 0 8px; font: 700 22px "Source Serif 4", Georgia, serif; color: var(--lapis); }
+  textarea, input { width: 100%; font: 13px/1.4 ui-monospace, Consolas, monospace; padding: 9px 10px; border-radius: 6px; border: 1px solid var(--edge); background: #fffaf0; color: var(--ink); }
+  textarea { min-height: 92px; resize: vertical; }
+  label { display: block; margin: 10px 0 4px; color: var(--soft); font-size: 14px; }
+  .go {
+    margin-top: 14px; font: 700 17px "Source Serif 4", Georgia, serif; color: #fff; background: var(--lapis);
+    border: 0; border-radius: 10px; padding: 10px 22px; cursor: pointer; box-shadow: 0 4px 0 #132a62;
+  }
+  .go:active { transform: translateY(3px); box-shadow: 0 1px 0 #132a62; }
+  .row { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .ok { color: var(--good); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; word-break: break-all; }
+  .muted { color: var(--soft); font-size: 14px; }
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 8px; }
+  .page { background: #fffaf0; border: 1px solid var(--edge); border-radius: 8px; padding: 10px; }
+  .page h3 { margin: 0 0 6px; font: 700 16px "Source Serif 4", Georgia, serif; }
+  .grid { display: grid; gap: 2px; margin: 6px 0; }
+  .grid div { aspect-ratio: 1; background: #f1e4c4; border: 1px solid #dcc79a; border-radius: 2px; }
+  .grid .blot { background: radial-gradient(circle at 40% 40%, #1b1410, #3b2a1c); }
+  .grid .med { background: radial-gradient(circle, var(--gold2), var(--gold) 60%, #946a18); }
+  .pile { display: flex; flex-wrap: wrap; gap: 4px; }
+  .card { display: inline-flex; align-items: center; gap: 3px; background: #fff; border: 1px solid #d8c59b; border-radius: 4px; padding: 2px 4px; }
+  .card.dealt { border-color: var(--lapis); box-shadow: 0 0 0 1px var(--lapis); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .chips span { display: inline-block; margin: 2px 6px 2px 0; padding: 2px 10px; border-radius: 20px; background: var(--paper2); border: 1px solid var(--edge); }
+  footer { margin-top: 26px; color: #b7ab8e; font-size: 13.5px; }
+  footer a { color: var(--gold2); }
+  [data-en] { display: none; }
+  body.en [data-tr] { display: none; } body.en [data-en] { display: revert; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="20" fill="#24479b" stroke="#d6a636" stroke-width="2.5"/>
+      <path d="M22 6 L26 18 L38 22 L26 26 L22 38 L18 26 L6 22 L18 18 Z" fill="#d6a636"/>
+      <circle cx="22" cy="22" r="4" fill="#b3322a"/>
+    </svg>
+    <div>
+      <h1>Yazgı</h1>
+      <div class="sub"><span data-tr>Açık kaynak doğrulayıcı</span><span data-en>Open-source verifier</span></div>
+    </div>
+    <div class="lang"><button id="btr" class="on">TR</button><button id="ben">EN</button></div>
+  </header>
+
+  <section class="sheet">
+    <p style="margin-top:0">
+      <span data-tr>Oyunun sonundaki <b>koşu kodunu</b> yapıştırın. Bu sayfa kartları, lekeleri ve şemseleri anahtardan yeniden hesaplar. Hesabı tarayıcınız kendi SHA-256 ve HMAC-SHA256 işlevleriyle yapar; hiçbir şey bir sunucuya gitmez.</span>
+      <span data-en>Paste the <b>run code</b> from the end of a run. This page recomputes the cards, blots and medallions from the key. Your browser does the work with its own SHA-256 and HMAC-SHA256; nothing goes to a server.</span>
+    </p>
+    <label for="code"><span data-tr>Koşu kodu (YZ1. ile başlar)</span><span data-en>Run code (starts with YZ1.)</span></label>
+    <textarea id="code" spellcheck="false" placeholder="YZ1.…"></textarea>
+    <div id="dayBox" hidden>
+      <label for="dayKey"><span data-tr>Günün anahtarı (ertesi gün Mühür odasında açılır)</span><span data-en>The day's key (it opens the next day, in the Seal room)</span></label>
+      <input id="dayKey" spellcheck="false" placeholder="64 hex">
+    </div>
+    <label for="seal"><span data-tr>Koşudan önce gördüğünüz mühür (isteğe bağlı)</span><span data-en>The seal you saw before the run (optional)</span></label>
+    <input id="seal" spellcheck="false" placeholder="64 hex">
+    <button class="go" id="go"><span data-tr>Doğrula</span><span data-en>Verify</span></button>
+  </section>
+
+  <section class="sheet" id="out" hidden></section>
+
+  <section class="sheet">
+    <h2><span data-tr>Nasıl çalışır</span><span data-en>How it works</span></h2>
+    <p class="muted" data-tr>Her koşunun 32 baytlık bir anahtarı vardır. Oyun başlamadan önce SHA-256(anahtar) yani <b>mühür</b> gösterilir. Kartların sırası, lekeler ve şemseler HMAC-SHA256(anahtar, "etiket|sayfa|…") akışından seçilir. Koşu bitince anahtar açılır; herkes mührü ve kartları yeniden hesaplayabilir.</p>
+    <p class="muted" data-en>Every run has a 32-byte key. Before play, SHA-256(key), the <b>seal</b>, is shown. The card order, the blots and the medallions come from an HMAC-SHA256(key, "tag|page|…") stream. When the run ends the key opens, and anyone can recompute the seal and the cards.</p>
+    <p class="muted" data-tr>Günlük koşuların anahtarları bir zincirdir: her günün anahtarının SHA-256'sı bir önceki günün anahtarıdır. Zincirin başı (1 Aralık 2026, 0. gün): <span class="mono" id="head1"></span>. Bir günün anahtarını o günün numarası kadar hashlemek bu başa varmalıdır.</p>
+    <p class="muted" data-en>Daily keys form a chain: the SHA-256 of each day's key is the key of the day before. The head (1 December 2026, day 0): <span class="mono" id="head2"></span>. Hashing a day's key as many times as its day number must reach this head.</p>
+    <p class="muted" data-tr><b>Dürüst not:</b> zincir uygulamanın içindedir; uygulamayı söken biri ileriki günleri hesaplayabilir. Mühür, stüdyonun bir günü sonradan değiştiremeyeceğini kanıtlar.</p>
+    <p class="muted" data-en><b>An honest note:</b> the chain lives inside the app; someone who takes the app apart can work out future days. The seal proves the studio cannot change a day afterwards.</p>
+  </section>
+
+  <footer>
+    <span data-tr>MIT lisanslı. Şema: <a href="SPEC.md">SPEC.md</a>. Uygulamayla kod paylaşmaz.</span>
+    <span data-en>MIT licensed. Scheme: <a href="SPEC.md">SPEC.md</a>. It shares no code with the app.</span>
+  </footer>
+</main>
+<script src="yazgi-verify.js"></script>
+<script>
+'use strict';
+const HEAD = '0ae39873ddcbf6654c4274a4a9b8a030c5f1821605e03706ecd5f422e6e10d35';
+const EPOCH = Date.UTC(2026, 11, 1);
+document.getElementById('head1').textContent = HEAD;
+document.getElementById('head2').textContent = HEAD;
+
+const TERR = ['#24479b', '#d6a636', '#b3322a', '#1e7a57'];
+const TNAME = { tr: ['Lacivert', 'Altın', 'Lal', 'Zümrüt'], en: ['Lapis', 'Gold', 'Vermilion', 'Malachite'] };
+const SHAPES = {
+  mono: 'X', domino: 'XX', tri: 'XXX', vee: 'XX|X.', tetI: 'XXXX', tetO: 'XX|XX', tetL: 'X.|X.|XX', tetT: 'XXX|.X.',
+  tetS: '.XX|XX.', pentP: 'XX|XX|X.', pentL: 'X.|X.|X.|XX', pentU: 'X.X|XXX', pentT: 'XXX|.X.|.X.', pentV: 'X..|X..|XXX',
+  pentZ: 'XX.|.X.|.XX', pentW: 'X..|XX.|.XX', pentPlus: '.X.|XXX|.X.', pentI: 'XXXXX', diag: 'X.|.X',
+};
+const CARDS = {
+  k01: [['tetL'], [0, 1]], k02: [['tetT'], [2, 3]], k03: [['tetS'], [0, 2]], k04: [['tetO'], [1, 3]], k05: [['tetI'], [0, 3]],
+  k06: [['tri'], [1, 2]], k07: [['vee'], [0, 1]], k08: [['vee'], [2, 3]], k09: [['pentP'], [1, 2]], k10: [['pentU'], [0, 3]],
+  k11: [['pentW', 'tri'], [3]], k12: [['pentT', 'domino'], [2]], k13: [['pentZ', 'vee'], [1]], k14: [['pentV', 'domino'], [0]],
+  e01: [['mono'], []], e02: [['domino'], []], e03: [['diag', 'mono'], []], e04: [['tri', 'vee'], []], e05: [['pentPlus', 'tetT'], []],
+  e06: [['pentI', 'tetI'], []], x00: [['mono'], []],
+};
+const RULES = {
+  kumeler: ['Büyük kümeler', 'Big groups'], kenar: ['Kenar şeridi', 'Edge band'], satir: ['Tam satır', 'Full rows'],
+  sutun: ['Tam sütun', 'Full columns'], komsu: ['{t} komşuluğu', '{t} borders'], dortRenk: ['Dört renk', 'Four colours'],
+  kose: ['Köşebent', 'Corner pieces'], capraz: ['Çapraz', 'Diagonals'], merkez: ['Göbek', 'Centre'],
+  ufak: ['Ufak motifler', 'Small motifs'], tekParca: ['Tek parça', 'One piece'], serit: ['Tek renk satır', 'One-colour rows'],
+};
+const BOSSES = [
+  ['Kitap kurdu', 'Bookworm'], ['Mum damlası', 'Candle drips'], ['Rutubet', 'Damp'], ['Ayna', 'Mirror'],
+  ['Kandil söndü', 'Lamp out'], ['Kâtip hatası', "Scribe's slip"], ['Yarım varak', 'Half leaf'], ['Pencere açık', 'Open window'],
+];
+const CPP = { 7: 9, 8: 11, 9: 13 };
+
+let lang = 'tr';
+const L = (tr, en) => (lang === 'tr' ? tr : en);
+function setLang(l) {
+  lang = l;
+  document.body.classList.toggle('en', l === 'en');
+  document.documentElement.lang = l;
+  document.getElementById('btr').classList.toggle('on', l === 'tr');
+  document.getElementById('ben').classList.toggle('on', l === 'en');
+  if (last) show(last);
+}
+document.getElementById('btr').onclick = () => setLang('tr');
+document.getElementById('ben').onclick = () => setLang('en');
+
+function shapeSvg(name, color) {
+  const rows = SHAPES[name].split('|');
+  const c = 6, w = rows[0].length * c, h = rows.length * c;
+  let r = '';
+  rows.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'X') r += `<rect x="${x * c}" y="${y * c}" width="${c - 1}" height="${c - 1}" fill="${color}"/>`; }));
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${r}</svg>`;
+}
+function cardHtml(id, dealt) {
+  const [shapes, terr] = CARDS[id] || [['mono'], []];
+  const color = terr.length === 1 ? TERR[terr[0]] : '#5b4a33';
+  const dots = terr.length ? terr.map(t => `<span class="dot" style="background:${TERR[t]}"></span>`).join('') : `<span class="muted" style="font-size:10px">${L('her renk', 'any')}</span>`;
+  return `<span class="card${dealt ? ' dealt' : ''}" title="${id}">${shapes.map(s => shapeSvg(s, color)).join('')}${dots}</span>`;
+}
+function ruleName(code) {
+  const [id, t] = code.split(':');
+  const n = (RULES[id] || [id, id])[lang === 'tr' ? 0 : 1];
+  return t === undefined ? n : n.replace('{t}', TNAME[lang][+t]);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let last = null;
+async function verify() {
+  const out = document.getElementById('out');
+  const code = document.getElementById('code').value;
+  let dec;
+  try { dec = Verifier.decodeCode(code); } catch (e) {
+    out.hidden = false; out.innerHTML = `<p class="bad">${L('Bu kod okunamadı', 'That code could not be read')}: ${esc(e.message)}</p>`; return;
+  }
+  const { h, log } = dec;
+  const res = { h, log, checks: [] };
+  const dayBox = document.getElementById('dayBox');
+  dayBox.hidden = h.mode !== 'daily';
+  if (h.mode === 'daily') {
+    const k = document.getElementById('dayKey').value.trim().toLowerCase();
+    if (!/^[0-9a-f]{64}$/.test(k)) {
+      out.hidden = false;
+      out.innerHTML = `<p>${L('Bu bir günlük koşu', 'This is a daily run')} (${dateOf(h.day)}). ${L('Doğrulamak için o günün anahtarını yapıştırın.', 'To verify it, paste that day\'s key.')}</p>`;
+      last = null; return;
+    }
+    h.keyHex = k;
+    res.checks.push([await Verifier.chainLinks(k, h.day, HEAD), L(`Anahtar ${h.day} kez hashlenince zincirin başına varıyor`, `Hashed ${h.day} times, the key reaches the chain's head`)]);
+  } else if (h.mode === 'seeded') {
+    h.keyHex = await Verifier.seededKey(h.seed);
+    res.checks.push([true, L(`Anahtar = SHA-256("yazgi:tohum:" + "${esc(h.seed)}")`, `Key = SHA-256("yazgi:tohum:" + "${esc(h.seed)}")`)]);
+  }
+  res.seal = Verifier.hex(await Verifier.sha256(Verifier.unhex(h.keyHex)));
+  const seen = document.getElementById('seal').value.trim().toLowerCase();
+  if (seen) res.checks.push([seen === res.seal, L('Gördüğünüz mühür SHA-256(anahtar) ile aynı', 'The seal you saw equals SHA-256(key)')]);
+  res.run = await Verifier.deriveRun(h, log);
+  last = res;
+  show(res);
+}
+
+function dateOf(day) {
+  const d = new Date(EPOCH + day * 86400000);
+  return d.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+function show(res) {
+  const { h, log, run } = res;
+  const out = document.getElementById('out');
+  out.hidden = false;
+  const mode = { free: L('Serbest koşu', 'Free run'), daily: L('Günlük koşu', 'Daily run') + ' · ' + dateOf(h.day), seeded: L('Tohumlu koşu', 'Seeded run') + ` · "${esc(h.seed)}"` }[h.mode];
+  const places = log.filter(a => a.startsWith('p ')).length;
+  let html = `<h2>${mode}</h2>
+    <div class="row muted">${L('Kademe', 'Tier')} ${h.tier} · ${h.n}×${h.n} · ${places} ${L('çizim', 'shapes drawn')} · ${log.length} ${L('hamle', 'moves')}</div>
+    <label>${L('Anahtar', 'Key')}</label><div class="mono">${h.keyHex}</div>
+    <label>${L('Mühür = SHA-256(anahtar)', 'Seal = SHA-256(key)')}</label><div class="mono">${res.seal}</div>
+    <div style="margin-top:8px">${res.checks.map(([ok, t]) => `<div class="${ok ? 'ok' : 'bad'}">${ok ? '✓' : '✗'} ${t}</div>`).join('')}</div>
+    <label>${L('Kurallar', 'Rules')}</label><div class="chips">${run.rules.map((r, i) => `<span><b>${'ABC'[i]}</b> ${esc(ruleName(r))}</span>`).join('')}</div>
+    <label>${L('Boss sayfası', 'Boss page')}</label><div class="chips"><span>${BOSSES[run.boss][lang === 'tr' ? 0 : 1]}</span></div>
+    <label>${L('Sayfalar', 'Pages')}</label>
+    <p class="muted" style="margin:0">${L('Siyah: leke · altın: şemse. Kartlar destedeki mühürlü sırayla; mavi çerçeveli olanlar sayfada çevrilen ilk kartlar.', 'Black: blots · gold: medallions. Cards in their sealed order; the framed ones are the first cards turned on the page.')}</p>
+    <div class="pages">`;
+  for (const pg of run.pages) {
+    const cells = [];
+    for (let i = 0; i < h.n * h.n; i++) cells.push(`<div class="${pg.blots.includes(i) ? 'blot' : pg.medallions.includes(i) ? 'med' : ''}"></div>`);
+    const boss = pg.page % 4 === 3;
+    html += `<div class="page"><h3>${L('Sayfa', 'Page')} ${pg.page + 1}${boss ? ' · ' + BOSSES[run.boss][lang === 'tr' ? 0 : 1] : ''}</h3>
+      <div class="grid" style="grid-template-columns:repeat(${h.n},1fr);max-width:${h.n * 18}px">${cells.join('')}</div>
+      <div class="pile">${pg.pile.map((id, i) => cardHtml(id, i < CPP[h.n])).join('')}</div></div>`;
+  }
+  html += '</div>';
+  out.innerHTML = html;
+}
+
+document.getElementById('go').onclick = () => verify().catch(e => {
+  const out = document.getElementById('out'); out.hidden = false; out.innerHTML = `<p class="bad">${esc(e.message)}</p>`;
+});
+document.getElementById('code').addEventListener('input', () => {
+  try { document.getElementById('dayBox').hidden = Verifier.decodeCode(document.getElementById('code').value).h.mode !== 'daily'; } catch (_) { /* not yet a code */ }
+});
+const fromHash = decodeURIComponent(location.hash.slice(1));
+if (fromHash.startsWith('YZ1.')) { document.getElementById('code').value = fromHash; verify(); }
+if ((navigator.language || '').slice(0, 2) !== 'tr') setLang('en');
+</script>
+</body>
+</html>
